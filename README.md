@@ -28,6 +28,32 @@ For sign-in, saved drafts, and the live gallery, use a development Supabase proj
 | `VITE_SUPABASE_URL` | Project URL |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Publishable key for the browser |
 
-Restart the dev server after changing `.env.local`. Sign in at `/login` to access `/editor` and `/dashboard`. The gallery displays up to six of the most recently updated public drafts.
+Restart the dev server after changing `.env.local`. Sign in at `/login` to access `/editor` and `/dashboard`.
 
 Keep `.env.local` out of Git. Vite exposes `VITE_` variables to the browser, so never put a service-role key or a server secret in them.
+
+## Update the portfolio
+
+### Show a post in Showcase
+
+1. Open `/editor`, prepare the post, and select **Save draft**.
+2. Find the draft in `/dashboard`. Select the lock icon to make it public. The card should now say **Published**.
+3. Reload the home page in a signed-out window. **Showcase** lists the six most recently updated public drafts. To hide a post again, select the globe icon on its dashboard card.
+
+Publishing here changes visibility on the portfolio. It does not send the post to a social network.
+
+### Change the carousel or Live preview
+
+These sections are independent of **Showcase**. In `/admin`, administrators can:
+
+- Choose **Landing Page Carousel → Add Image** to upload a carousel image.
+- Under **Landing Page Feature Cards**, choose **Edit Content** for a platform, update the text, and select **Save Changes**.
+
+### Edit the page copy
+
+| Content | Where to edit |
+| --- | --- |
+| Opening headline and introduction | [HeroSection.tsx](src/components/landing/HeroSection.tsx) |
+| Education timeline | The `steps` list in [HowItWorksSection.tsx](src/components/landing/HowItWorksSection.tsx) |
+| Footer text | [FooterSection.tsx](src/components/landing/FooterSection.tsx) |
+| Browser title, description, and social sharing metadata | [__root.tsx](src/routes/__root.tsx) |
