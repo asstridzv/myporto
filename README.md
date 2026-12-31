@@ -36,7 +36,7 @@ Keep `.env.local` out of Git. Vite exposes `VITE_` variables to the browser, so 
 
 ### Show a post in Showcase
 
-1. Open `/editor`, prepare the post, and select **Save draft**.
+1. Open `/editor`, write your post, optionally add an image or video, then click **Save draft**.
 2. Find the draft in `/dashboard`. Select the lock icon to make it public. The card should now say **Published**.
 3. Reload the home page in a signed-out window. **Showcase** lists the six most recently updated public drafts. To hide a post again, select the globe icon on its dashboard card.
 
