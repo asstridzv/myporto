@@ -9,17 +9,28 @@ export function PressedFlower() {
         <path d="M99 169C79 145 56 142 44 146C67 153 73 161 99 169Z" fill="#849365" />
         <path d="M111 196Q124 158 137 121M112 231Q84 195 43 181M126 257Q140 221 169 199" />
       </g>
-      <g transform="translate(70 76) rotate(-14)" stroke="#ac4a61" strokeLinejoin="round">
-        {Array.from({ length: 8 }, (_, i) => (
-          <g key={i} transform={`rotate(${i * 45}) scale(${i % 2 ? '1 .91' : '.97 1'})`}>
-            <path d="M-4 0C-15-8-30-35-23-55C-20-64-15-60-11-62C-6-72-2-62 4-66C14-70 15-62 19-60C33-56 13-9 4 0Z" fill={i % 2 ? '#ef96aa' : '#f8bdc9'} />
-            <path d="M1-8Q-7-27-10-49M4-10Q9-30 9-44M-3-9L-14-31" opacity=".48" />
-          </g>
-        ))}
-        <circle r="14" stroke="#9e5726" fill="#ffbf4e" />
-        <circle r="9" stroke="#98491a" strokeWidth="3" strokeDasharray="2 3" />
-        <circle r="4" stroke="#bb6c2b" strokeWidth="4" strokeDasharray="1 2" />
-      </g>
+      <defs>
+        <g id="cosmos-head" stroke="var(--vein, #ac4a61)" strokeLinejoin="round">
+          {Array.from({ length: 8 }, (_, i) => (
+            <g key={i} transform={`rotate(${i * 45}) scale(${i % 2 ? '1 .91' : '.97 1'})`}>
+              <path d="M-4 0C-15-8-30-35-23-55C-20-64-15-60-11-62C-6-72-2-62 4-66C14-70 15-62 19-60C33-56 13-9 4 0Z" fill={i % 2 ? 'var(--shaded, #ef96aa)' : 'var(--petal, #f8bdc9)'} />
+              <path d="M1-8Q-7-27-10-49M4-10Q9-30 9-44M-3-9L-14-31" fill="none" opacity=".48" />
+            </g>
+          ))}
+          <circle r="14" stroke="#9e5726" fill="#ffbf4e" />
+          <circle r="9" stroke="#98491a" fill="none" strokeWidth="3" strokeDasharray="2 3" />
+          <circle r="4" stroke="#bb6c2b" fill="none" strokeWidth="4" strokeDasharray="1 2" />
+        </g>
+      </defs>
+      <use href="#cosmos-head" transform="translate(70 76) rotate(-14)" />
+    </svg>
+  );
+}
+
+export function Blossom() {
+  return (
+    <svg className="blossom" viewBox="-73 -73 146 146" aria-hidden="true">
+      <use href="#cosmos-head" />
     </svg>
   );
 }

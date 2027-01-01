@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import signature from '@/assets/astrid/signature.webp';
+import { FlowerEffects } from './FlowerEffects';
 
 const links = [
   ['#about', 'About'],
@@ -23,7 +24,10 @@ export function Navbar() {
           <img className="signature" src={signature} width="438" height="95" alt="asstridzv" />
         </a>
         <div className="section-links">{sections}</div>
-        <a className="connect-link" href="#contact" onClick={close}>Let’s connect <ArrowUpRight size={17} /></a>
+        <div className="nav-actions">
+          <FlowerEffects />
+          <a className="connect-link" href="#contact" onClick={close}>Let’s connect <ArrowUpRight size={17} /></a>
+        </div>
         <details ref={mobile} onKeyDown={event => {
           if (event.key === 'Escape') {
             close();

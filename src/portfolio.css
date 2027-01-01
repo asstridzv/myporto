@@ -76,7 +76,6 @@
 .portrait-frame { background: radial-gradient(ellipse at 65% 77%, #fbe5dc, #efcbc9 86%); overflow: hidden; }
 .portrait-frame img { position: absolute; width: 105%; height: auto; max-width: none; bottom: 0; left: -3%; }
 .star-sketch { position: absolute; width: 16%; top: 2%; right: 4%; color: var(--wine); transform: rotate(9deg); }
-.pressed-flower { position: absolute; bottom: -2%; left: -5%; width: 33%; transform: rotate(2deg); filter: drop-shadow(1px 3px 1px #a74a6322); }
 .keepsake, .ceremony, .project-art a { position: relative; background: white; padding: 10px 10px 4px; box-shadow: 0 2px 4px #47212314, 0 14px 42px #47212319; }
 .keepsake { position: absolute; right: -1%; bottom: -1%; width: 33%; text-align: center; transform: rotate(10deg); }
 .keepsake img { width: 100%; height: auto; aspect-ratio: 1/1.1; object-fit: cover; }
@@ -218,8 +217,8 @@
 .colophon { padding-block: 25px; margin-top: clamp(56px, 6vw, 98px); border-top: 1px solid #ffffff45; font-size: .875rem; }
 
 @media (max-width: 1090px) {
-  .site-nav { gap: 15px; }
-  .section-links { gap: 16px; font-size: .875rem; }
+  .site-nav { gap: 10px; }
+  .section-links { gap: 13px; font-size: .875rem; }
   .signature { width: 120px; }
   .intro-actions { gap: 7px; }
   .intro-actions .primary-link { padding-inline: 17px; margin-right: 1px; }
@@ -228,9 +227,9 @@
 @media (max-width: 950px) {
   .portfolio { --gutter: 5vw; }
   .site-nav { font-size: .875rem; }
-  .site-nav .section-links { gap: 12px; font-size: .8125rem; }
-  .site-nav .connect-link { padding-inline: 12px; gap: 5px; }
-  .site-nav .signature { width: 98px; }
+  .site-nav .section-links { gap: 10px; font-size: .8125rem; }
+  .site-nav .connect-link { padding-inline: 10px; gap: 5px; }
+  .site-nav .signature { width: 86px; }
   .live-invite { grid-template-columns: 1fr auto; }
   .live-gamepad { display: none; }
   .achievement-spread { gap: 5%; }
@@ -240,18 +239,22 @@
   .education { gap: 6%; }
   .journal li { flex-basis: 32%; }
 }
+@media (min-width: 811px) and (max-width: 900px) {
+  .intro-actions { gap: 5px; }
+  .intro-actions .primary-link { font-size: .9375rem; gap: 5px; padding-inline: 9px; margin-right: 0; }
+}
 @media (max-width: 810px) {
   .portfolio { --gutter: max(21px, 6vw); }
   .portfolio [id] { scroll-margin-top: 69px; }
   .site-nav { height: 68px; gap: 12px; }
-  .signature { width: clamp(97px, 25vw, 132px); }
+  .site-nav .signature { width: clamp(97px, 25vw, 132px); }
   .site-nav details { display: block; }
   .site-nav summary { list-style: none; display: grid; place-items: center; min-height: 44px; width: 32px; }
   .site-nav summary::-webkit-details-marker { display: none; }
   .section-links, .site-nav details[open] .lucide-menu, .site-nav details:not([open]) .lucide-x { display: none; }
   .mobile-links { display: grid; padding: 14px 0; position: absolute; top: 100%; inset-inline: calc(-1 * var(--gutter)); background: var(--paper); box-shadow: 0 12px 14px #3c212413; }
   .mobile-links a { padding: 12px var(--gutter); font-size: 1.0625rem; }
-  .connect-link { margin-left: auto; min-height: 38px; padding-inline: 13px; font-size: .8125rem; gap: 6px; }
+  .connect-link { min-height: 38px; padding-inline: 13px; font-size: .8125rem; gap: 6px; }
   .introduction { display: flex; flex-direction: column; padding-block: 47px 64px; gap: 34px; }
   .intro-copy { width: 100%; text-align: center; }
   .portfolio .greeting { margin: 0 auto 18px; font-size: 1.875rem; }
@@ -292,10 +295,12 @@
   .colophon { font-size: .75rem; gap: 6px; }
   .colophon a { gap: 3px; }
 }
-@media (max-width: 450px) {
+@media (max-width: 480px) {
   .intro-actions { display: grid; grid-template-columns: repeat(4, 44px); justify-content: center; gap: 14px; }
   .intro-actions .primary-link { grid-column: 1 / -1; justify-self: center; padding-inline: 22px; margin-right: 0; }
   .intro-actions .social-circle { width: 44px; height: 44px; }
+}
+@media (max-width: 450px) {
   .live-links { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) {

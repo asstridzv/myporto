@@ -1,0 +1,157 @@
+/* Illustrations use the same flower head as the original pressed cosmos. */
+.nav-actions { display: flex; align-items: center; gap: 13px; }
+.flower-switch {
+  position: relative;
+  width: 43px;
+  height: 43px;
+  flex: none;
+  padding: 4px;
+  border-radius: 50%;
+}
+.flower-switch:hover { background: var(--blush); }
+.flower-switch span {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--wine);
+  border: 1px solid var(--paper);
+}
+.flower-switch[aria-pressed='false'] .blossom { filter: grayscale(.9); }
+.blossom { display: block; width: 100%; height: 100%; }
+.honey, .flower-trail span:nth-child(3n) { --petal: #fff3ca; --shaded: #ffd078; --vein: #ad6934; }
+.lilac, .flower-trail span:nth-child(3n + 2) { --petal: #e7d7f3; --shaded: #c4a6dc; --vein: #895d99; }
+
+.introduction h1 em { position: relative; }
+.ink-stroke {
+  position: absolute;
+  width: 26%;
+  right: -1%;
+  top: 89%;
+  fill: none;
+  stroke: #dd8696;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.8;
+  pointer-events: none;
+}
+.flower-stickers { position: absolute; inset: 0; pointer-events: none; user-select: none; }
+.portfolio .flower-sticker {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  width: max(44px, 12%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.portfolio .flower-sticker:active { cursor: grabbing; z-index: 1; }
+.flower-sticker svg { pointer-events: none; filter: drop-shadow(1px 3px 2px #a74a631f); }
+.flower-sticker:focus-visible { outline-style: dashed; }
+.portfolio .flower-sticker.stem { left: 7%; top: 65%; width: 24%; }
+.pressed-flower { position: absolute; top: -4%; left: 0; width: 139%; max-width: none; transform: rotate(2deg); transform-origin: 73% 95%; }
+.flower-sticker.honey { top: 14%; left: 16%; }
+.portfolio .flower-sticker.lilac { left: 93%; top: 46%; width: max(44px, 9%); }
+.lilac .blossom { transform: rotate(20deg); }
+.portfolio .flower-hint {
+  position: absolute;
+  top: 14%;
+  right: calc(84% + 21px);
+  width: max-content;
+  color: var(--wine);
+  font-size: clamp(1.125rem, 1.6vw, 1.4rem);
+  transform: translateY(-106%) rotate(-12deg);
+  transform-origin: right bottom;
+}
+.flower-hint svg { width: 1.85em; margin-left: auto; }
+.flower-stickers:has(button[style]) .flower-hint { visibility: hidden; }
+
+/* Everything outside the three draggable stickers is transparent to pointer input. */
+.flower-layer { position: fixed; inset: 0; overflow: clip; pointer-events: none; z-index: 2; contain: strict; }
+.cursor-bloom, .flower-trail span, .drifting-petal { position: absolute; top: 0; left: 0; pointer-events: none; }
+.cursor-bloom { width: 20px; height: 20px; transition: transform 115ms ease-out; }
+.cursor-bloom .blossom { rotate: -12deg; }
+.flower-trail span { width: 28px; height: 28px; margin: -14px; opacity: 0; }
+.drifting-petal {
+  --breeze: 22px;
+  height: 22px;
+  width: 13px;
+  left: 1.5%;
+  border-radius: 80% 22% 65% 36%;
+  background: linear-gradient(145deg, #f7bbca 20%, #d97792 100%);
+}
+.drifting-petal:nth-child(2) { left: auto; right: 2%; --breeze: -26px; width: 10px; height: 17px; }
+.drifting-petal.honey { left: 3%; --breeze: -19px; background: none; width: 24px; height: 24px; }
+.drifting-petal.lilac { left: auto; right: 3.5%; --breeze: 23px; background: none; width: 30px; height: 30px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .drifting-petal { animation: fall 19s -6s linear infinite; }
+  .drifting-petal:nth-child(2) { animation-duration: 21s; animation-delay: -15s; }
+  .drifting-petal:nth-child(3) { animation-duration: 25s; animation-delay: -19s; }
+  .drifting-petal:nth-child(4) { animation-duration: 23s; animation-delay: -4s; }
+  .portfolio:has(.flower-layer) .flower-sticker .blossom { animation: hover-flower 6s ease-in-out infinite; }
+  .portfolio:has(.flower-layer) .lilac .blossom { animation-duration: 7.5s; animation-delay: -3s; }
+  .portfolio:has(.flower-layer) .pressed-flower { animation: sway 6.8s ease-in-out infinite; }
+  .portfolio:has(.flower-layer) .flower-sticker:is(:hover, :focus-visible, :active) svg { animation-play-state: paused; }
+  .portfolio:has(.flower-layer) .star-sketch { animation: twinkle 5s -1s ease-in-out infinite; }
+  .portfolio:has(.flower-layer) .ink-stroke path { stroke-dasharray: 400; animation: ink 1.2s ease-out both; }
+  .portfolio:has(.flower-layer) .project-story:not([hidden]) { animation: turn-page .35s ease-out; }
+  .flower-switch .blossom { transition: transform .4s ease; }
+  .flower-switch:hover .blossom { transform: rotate(38deg); }
+  @supports (animation-timeline: view()) {
+    .portfolio:has(.flower-layer) :is(.project-art a, .award-paper, .ceremony) {
+      animation: settle-print linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+@keyframes fall {
+  0% { transform: translate(0, 7vh) rotate(0deg); opacity: 0; }
+  15% { transform: translate(var(--breeze), 21vh) rotate(62deg); opacity: .58; }
+  34% { transform: translate(0, 39vh) rotate(167deg); }
+  58% { transform: translate(var(--breeze), 61vh) rotate(216deg); }
+  79% { transform: translate(0, 80vh) rotate(330deg); opacity: .52; }
+  100% { transform: translate(var(--breeze), 102vh) rotate(445deg); opacity: 0; }
+}
+@keyframes hover-flower {
+  0%, 100% { translate: 0 3px; rotate: -8deg; }
+  50% { translate: 3px -6px; rotate: 18deg; }
+}
+@keyframes sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 3deg; } }
+@keyframes twinkle { 0%, 100% { scale: 1; } 50% { scale: .9; opacity: .76; } }
+@keyframes ink { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+@keyframes turn-page { from { opacity: .5; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+@keyframes settle-print { from { rotate: 5deg; translate: 0 20px; } to { rotate: 0deg; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-switch { display: none; }
+}
+@media (max-width: 1090px) {
+  .nav-actions { gap: 7px; }
+}
+@media (max-width: 810px) {
+  .nav-actions { margin-left: auto; gap: 8px; }
+  .flower-switch { height: 39px; width: 39px; }
+  .drifting-petal { --breeze: 4px; width: 9px; height: 15px; }
+  .drifting-petal:nth-child(2) { --breeze: -4px; }
+  .drifting-petal:nth-child(3), .drifting-petal:nth-child(4) { display: none; }
+  .cursor-bloom { width: 16px; height: 16px; }
+}
+@media (max-width: 380px) {
+  .portfolio .flower-hint { right: calc(84% + 10px); top: 10%; }
+  .site-nav { gap: 5px; }
+  .site-nav .signature { width: 76px; }
+  .nav-actions { gap: 5px; }
+  .site-nav .connect-link { font-size: .75rem; padding-inline: 9px; white-space: nowrap; }
+}
+@media (max-width: 340px) {
+  .site-nav .connect-link svg { display: none; }
+}

@@ -1,7 +1,7 @@
 import { ArrowDown, Instagram, Linkedin } from 'lucide-react';
 import portrait from '@/assets/astrid/portrait.webp';
 import campus from '@/assets/astrid/campus.webp';
-import { PressedFlower } from './PressedFlower';
+import { FlowerStickers } from './FlowerStickers';
 import { discord, instagram, linkedin, posts, postUrl, tiktok } from './portfolio';
 
 export function HeroSection() {
@@ -14,7 +14,9 @@ export function HeroSection() {
           </svg>
           Hello, I’m
         </p>
-        <h1 id="name">Astrid<br /><em>Ekaningsih</em></h1>
+        <h1 id="name">Astrid<br /><em>Ekaningsih<svg className="ink-stroke" viewBox="0 0 216 24" aria-hidden="true">
+          <path d="M3 19Q85-4 212 9Q126 9 54 21" />
+        </svg></em></h1>
         <p className="intro-bio">
           I studied pharmacy at <strong>Bumigora University</strong>. In 2026, I became a <strong>Google Student Ambassador</strong> and shared what I was learning about AI with other students.
         </p>
@@ -34,7 +36,7 @@ export function HeroSection() {
           <path d="M42 11C44 45 48 55 78 62C45 64 41 76 37 109C33 79 31 65 4 60C32 56 35 46 42 11Z" fill="#ffe9b3" />
           <path d="M87 3C87 17 92 25 103 29C88 30 84 37 82 49C82 35 78 29 66 26C80 23 84 18 87 3Z" />
         </svg>
-        <PressedFlower />
+        <FlowerStickers />
         <a className="keepsake" href={postUrl(posts.coffee)} target="_blank" rel="noopener noreferrer" aria-label="View my July 2026 post on Instagram">
           <img src={campus} alt="Astrid outdoors in a blue jacket" width="570" height="695" />
           <span className="hand">July ’26</span>

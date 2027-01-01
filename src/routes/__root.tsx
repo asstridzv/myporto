@@ -2,6 +2,7 @@ import { Outlet, createRootRoute, HeadContent, Scripts } from "@tanstack/react-r
 
 import "../styles.css";
 import "../portfolio.css";
+import "../flowers.css";
 
 const title = "Astrid Ekaningsih — Pharmacy & Google Student Ambassador 2026";
 const description = "Explore Astrid Ekaningsih’s pharmacy projects, CORISINDO short story award, 2026 Google Student Ambassador work, brand videos and TikTok livestreams.";
