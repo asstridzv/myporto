@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/landing/Navbar";
 import { HeroSection } from "@/components/landing/HeroSection";
+import { SakuraTrees } from "@/components/landing/SakuraTrees";
 import { WorkSection } from "@/components/landing/WorkSection";
 import { VideosSection } from "@/components/landing/VideosSection";
 import { AchievementsSection } from "@/components/landing/AchievementsSection";
@@ -18,6 +19,7 @@ function Index() {
       <Navbar />
       <main>
         <div className="sakura-garden">
+          <SakuraTrees />
           <HeroSection />
         </div>
         <WorkSection />

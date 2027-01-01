@@ -30,17 +30,29 @@
 
 /* The trees belong to the opening spread. The falling petals follow the reader. */
 .sakura-garden { position: relative; isolation: isolate; overflow: clip; }
-.sakura-garden::before, .sakura-garden::after {
-  content: '';
+.sakura-tree {
   position: absolute;
   z-index: -1;
-  inset-block: 0;
+  top: 0;
   width: min(29vw, 490px);
-  background-size: 100% 100%;
+  height: 100%;
   pointer-events: none;
+  content-visibility: auto;
+  --direction: 1;
+  --phase: 0s;
 }
-.sakura-garden::before { left: 0; background-image: url('./assets/astrid/sakura-left.webp'); }
-.sakura-garden::after { right: 0; background-image: url('./assets/astrid/sakura-right.webp'); }
+.sakura-tree.west { left: 0; }
+.sakura-tree.east { right: 0; transform: scaleX(-1); --direction: -1; --phase: -.46s; }
+.sakura-tree .distant { --bend: 1.6deg; --lag: -2.8s; opacity: .48; }
+.sakura-tree .bough { --bend: 2.3deg; --lag: -2.5s; }
+.sakura-tree .outer-limb { --bend: 4.1deg; --lag: -2.25s; }
+.sakura-tree .spray { --bend: 7.4deg; --lag: -2s; --stagger: 0s; }
+.sakura-tree .late { --stagger: .62s; }
+.sakura-tree .foreground { --period: 7.1s; }
+.sakura-tree .foreground > g:last-child { --period: 5.9s; }
+.sakura-tree .tassel { --bend: 15deg; --lag: -1.74s; }
+.sakura-tree .flutter { --bend: 21deg; --lag: -1.6s; --period: 3.7s; }
+.sakura-tree .detach { opacity: 0; }
 
 .introduction h1 em { position: relative; }
 .ink-stroke {
@@ -196,6 +208,17 @@
 .sakura-rain.right i { --offset: -3.8s; }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Wind travels down the branch. Each joint inherits its parent's movement. */
+  .portfolio:has(.flower-layer) .sakura-tree :is(.distant, .bough, .outer-limb, .spray, .tassel, .flutter) {
+    --angle: calc(var(--direction) * var(--bend));
+    transform-origin: 0 0;
+    animation: branch-wind var(--period, 8.4s) ease-in-out infinite;
+    animation-delay: calc(var(--phase) + var(--lag) + var(--stagger, 0s));
+  }
+  .portfolio:has(.flower-layer) .sakura-tree .detach {
+    animation: shed-petal var(--period, 8.4s) linear infinite;
+    animation-delay: calc(var(--phase) + var(--lag) + var(--stagger) * 3);
+  }
   .sakura-rain i { animation: sakura-fall var(--fall, 12s) calc(var(--delay, -1s) + var(--offset, 0s)) linear infinite; }
   .drifting-petal.honey { animation: fall 25s -19s linear infinite; }
   .drifting-petal.lilac { animation: fall 23s -4s linear infinite; }
@@ -217,6 +240,24 @@
       animation-range: entry 0% entry 65%;
     }
   }
+}
+@keyframes branch-wind {
+  0%, 100% { transform: rotate(calc(var(--angle) * -.18)); }
+  14% { transform: rotate(calc(var(--angle) * -.68)); }
+  30% { transform: rotate(var(--angle)); }
+  40% { transform: rotate(calc(var(--angle) * .28)); }
+  48% { transform: rotate(calc(var(--angle) * .57)); }
+  65% { transform: rotate(calc(var(--angle) * -.92)); }
+  83% { transform: rotate(calc(var(--angle) * .45)); }
+  92% { transform: rotate(calc(var(--angle) * -.35)); }
+}
+@keyframes shed-petal {
+  0%, 25% { transform: translate(0, 0) rotate(75deg) scale(.65); opacity: 0; }
+  29% { transform: translate(-12px, 23px) rotate(30deg) scale(.81); opacity: .92; }
+  43% { transform: translate(38px, 91px) rotate(148deg) scale(.48, .92); }
+  62% { transform: translate(4px, 205px) rotate(257deg) scale(.86, .56); opacity: .68; }
+  84% { transform: translate(78px, 328px) rotate(392deg) scale(.4, .78); }
+  100% { transform: translate(42px, 403px) rotate(450deg) scale(.65); opacity: 0; }
 }
 @keyframes sakura-fall {
   0% { transform: translate(0, 0) rotate(20deg); opacity: 0; }
@@ -253,7 +294,7 @@
 @media (max-width: 810px) {
   .nav-actions { margin-left: auto; gap: 8px; }
   .flower-switch { height: 39px; width: 39px; }
-  .sakura-garden::before, .sakura-garden::after {
+  .sakura-tree {
     width: 34vw;
     height: min(82vw, 568px);
     mask-image: linear-gradient(black 55%, transparent);

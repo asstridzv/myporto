@@ -23,7 +23,7 @@ Open the **Local** URL printed by Vite, normally `http://127.0.0.1:8080/`. Run `
 | --- | --- |
 | Opening headline and introduction | [HeroSection.tsx](src/components/landing/HeroSection.tsx) |
 | Draggable flowers throughout the portfolio | [FlowerStickers.tsx](src/components/landing/FlowerStickers.tsx) |
-| Cherry trees framing the portrait | `src/assets/astrid/sakura-left.webp` and `src/assets/astrid/sakura-right.webp` |
+| Cherry trees, swaying branches and falling petals | [SakuraTrees.tsx](src/components/landing/SakuraTrees.tsx) and [flowers.css](src/flowers.css) |
 | Floral corners on video and journal cards | [sakura-corner.svg](src/assets/astrid/sakura-corner.svg) |
 | Pressed flowers, award ribbon and contact bouquet | [SectionFlowers.tsx](src/components/landing/SectionFlowers.tsx) |
 | Flower trail, click effects and the pause button | [FlowerEffects.tsx](src/components/landing/FlowerEffects.tsx) and [flowers.css](src/flowers.css) |
