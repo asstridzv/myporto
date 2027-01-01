@@ -12,6 +12,9 @@
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.25.5",
+    "@fontsource-variable/dm-sans": "6.0.2",
+    "@fontsource-variable/newsreader": "6.0.3",
+    "@fontsource/caveat": "6.0.3",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",

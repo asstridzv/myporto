@@ -2,7 +2,7 @@
 
 [Visit the portfolio](https://asstridzv.site/)
 
-Astrid’s public portfolio includes a carousel, previews for Instagram, LinkedIn, X, and Facebook, and an education timeline. All portfolio content and images ship with the site. No account, database, or environment variables are required.
+Astrid’s portfolio tells the story of her pharmacy packaging project, Google Student Ambassador activities and education. The photo journal links to [@asstridzv](https://www.instagram.com/asstridzv/). All images and fonts are served locally. No account, database, or environment variables are required.
 
 ## Run locally
 
@@ -22,8 +22,9 @@ Open the **Local** URL printed by Vite, normally `http://127.0.0.1:8080/`. Run `
 | Content | Where to edit |
 | --- | --- |
 | Opening headline and introduction | [HeroSection.tsx](src/components/landing/HeroSection.tsx) |
-| Carousel | [SocialCarousel.tsx](src/components/landing/SocialCarousel.tsx) and `src/assets/carousel-*.jpg` |
-| Social previews | [PreviewCard.tsx](src/components/landing/PreviewCard.tsx) and `src/assets/social-post.jpg` |
-| Education timeline | The `steps` list in [HowItWorksSection.tsx](src/components/landing/HowItWorksSection.tsx) |
+| Projects and milestones | [WorkSection.tsx](src/components/landing/WorkSection.tsx) |
+| Education timeline | [EducationSection.tsx](src/components/landing/EducationSection.tsx) |
+| Photo journal | [JournalSection.tsx](src/components/landing/JournalSection.tsx) and `src/assets/astrid/` |
+| Instagram posts and social links | [portfolio.ts](src/components/landing/portfolio.ts) |
 | Footer text | [FooterSection.tsx](src/components/landing/FooterSection.tsx) |
 | Browser title and sharing metadata | [__root.tsx](src/routes/__root.tsx) and `public/social-preview.webp` |

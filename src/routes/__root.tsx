@@ -1,29 +1,32 @@
 import { Outlet, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
 import "../styles.css";
+import "../portfolio.css";
+
+const title = "Astrid Ekaningsih — Pharmacy & Google Student Ambassador 2026";
+const description = "Explore Astrid’s pharmacy packaging project, her 2026 Google Student Ambassador journey at Bumigora University, and her photo journal from Lombok.";
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Astrid Ekaningsih — Portfolio" },
-      { name: "description", content: "Portfolio of Astrid Ekaningsih. See exactly how content renders on Instagram, LinkedIn, X, and Facebook before you publish." },
+      { title },
+      { name: "description", content: description },
       { name: "author", content: "Astrid Ekaningsih" },
-      { property: "og:title", content: "Astrid Ekaningsih — Portfolio" },
-      { property: "og:description", content: "Portfolio of Astrid Ekaningsih. See exactly how content renders on Instagram, LinkedIn, X, and Facebook before you publish." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:title", content: "Astrid Ekaningsih — Portfolio" },
-      { name: "twitter:description", content: "Portfolio of Astrid Ekaningsih. See exactly how content renders on Instagram, LinkedIn, X, and Facebook before you publish." },
+      { name: "theme-color", content: "#fffbf5" },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "profile" },
+      { property: "og:url", content: "https://asstridzv.site/" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
       { property: "og:image", content: "https://asstridzv.site/social-preview.webp" },
       { name: "twitter:image", content: "https://asstridzv.site/social-preview.webp" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "google-site-verification", content: "googlea769583200c6706d" },
-      { name: "keywords", content: "Astrid Ekaningsih, Astrid Ekaningsih Portfolio, Social Media Marketing, Content Preview Tool, Social Sight Pro, Digital Creator Portfolio" },
     ],
-    links: [
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" },
-    ],
+    links: [{ rel: "icon", type: "image/svg+xml", href: "/flower.svg" }],
   }),
   shellComponent: RootShell,
   component: Outlet,

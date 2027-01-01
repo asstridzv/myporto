@@ -1,40 +1,37 @@
-import { Link } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
-import logoPinpost from "@/assets/logo-pinpost.png";
+import { useRef } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import signature from '@/assets/astrid/signature.webp';
+
+const links = [
+  ['#about', 'About'],
+  ['#features', 'My work'],
+  ['#how-it-works', 'Education'],
+  ['#journal', 'Journal'],
+] as const;
 
 export function Navbar() {
-  const navRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (navRef.current) {
-        if (window.scrollY > 20) {
-          navRef.current.classList.add("scrolled");
-        } else {
-          navRef.current.classList.remove("scrolled");
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const mobile = useRef<HTMLDetailsElement>(null);
+  const close = () => mobile.current?.removeAttribute('open');
+  const sections = links.map(([href, name]) => <a key={href} href={href} onClick={close}>{name}</a>);
 
   return (
-    <nav
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 opacity-0 -translate-y-2 pointer-events-none [&.scrolled]:opacity-100 [&.scrolled]:translate-y-0 [&.scrolled]:pointer-events-auto [&.scrolled]:border-b [&.scrolled]:border-border [&.scrolled]:bg-white [&.scrolled]:shadow-[0_1px_3px_0_rgb(0_0_0/0.04)]"
-      ref={navRef}
-    >
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
-        <Link to="/" className="flex items-center text-foreground">
-          <img src={logoPinpost} alt="Astrid Ekaningsih" className="h-14 w-auto" />
-        </Link>
-
-        <div className="flex items-center gap-4 text-sm text-muted-foreground md:gap-8">
-          <a href="#features" className="transition-colors hover:text-foreground">Live preview</a>
-          <a href="#how-it-works" className="transition-colors hover:text-foreground">Education</a>
-        </div>
-      </div>
-    </nav>
+    <header className="masthead">
+      <nav className="wrap site-nav" aria-label="Main navigation">
+        <a href="#about" aria-label="Astrid Ekaningsih, home" onClick={close}>
+          <img className="signature" src={signature} width="438" height="95" alt="asstridzv" />
+        </a>
+        <div className="section-links">{sections}</div>
+        <a className="connect-link" href="#contact" onClick={close}>Let’s connect <ArrowUpRight size={17} /></a>
+        <details ref={mobile} onKeyDown={event => {
+          if (event.key === 'Escape') {
+            close();
+            mobile.current?.querySelector('summary')?.focus();
+          }
+        }}>
+          <summary aria-label="Site menu"><Menu /><X /></summary>
+          <div className="mobile-links">{sections}</div>
+        </details>
+      </nav>
+    </header>
   );
 }
