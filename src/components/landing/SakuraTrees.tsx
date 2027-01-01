@@ -5,9 +5,10 @@ function SakuraArtwork() {
     <defs>
       <linearGradient id="sakura-wood" x1="0" x2="1" y1="0" y2="0">
         <stop stopColor="#422535" />
-        <stop offset=".45" stopColor="#714044" />
-        <stop offset=".85" stopColor="#975950" />
-        <stop offset="1" stopColor="#bd7665" />
+        <stop offset=".28" stopColor="#714044" />
+        <stop offset=".53" stopColor="#975950" />
+        <stop offset=".64" stopColor="#bd7665" />
+        <stop offset="1" stopColor="#754047" />
       </linearGradient>
       <radialGradient id="sakura-heart">
         <stop stopColor="#c3215c" />
@@ -51,25 +52,31 @@ function SakuraArtwork() {
         <use href="#sakura-corolla" color="#ef7894" transform="translate(91 4) rotate(-24) scale(1.15)" />
         <path d="M20 29h.1M50 7h.1M91 4h.1M52 40h.1" stroke="#d85c7b" strokeWidth="10" strokeLinecap="round" />
       </g>
-      <g id="sakura-trunk">
-        <path fill="url(#sakura-wood)" stroke="#5c323b" strokeWidth="3" d="M-42 650V209Q4 197 14 148Q36 193 19 244L41 231C40 291 11 325 30 386Q35 403 56 409Q46 437 34 444Q23 481 52 537Q87 581 64 641Q41 706 60 760L19 773Q8 699-42 650Z" />
-        <path fill="#472738" opacity=".76" d="M-5 699V282L20 215Q-3 307 15 360C-16 425 10 505 35 548Q67 602 28 665Q9 714 37 765L20 775Q15 732-5 699Z" />
-        <path fill="#c17a64" opacity=".74" d="M56 760Q30 728 42 679Q40 718 56 760ZM34 657Q58 602 30 549Q78 602 34 657ZM29 508Q-6 432 14 382Q0 434 29 508Z" />
+      <g id="sakura-trunk" strokeLinejoin="round">
+        <path fill="#c58077" opacity=".16" d="M6 840Q13 821 75 818Q134 816 155 837Q136 843 105 844Q80 858 13 848Z" />
+        <path fill="url(#sakura-wood)" stroke="#5c323b" strokeWidth="3" d="
+          M-42 647V209Q4 197 14 148Q36 193 19 244L41 231C40 291 11 325 30 386Q35 403 56 409Q46 437 34 444Q23 481 52 537
+          C86 589 59 628 63 677C66 712 78 723 81 759
+          C85 799 123 803 144 836C122 831 109 844 83 836
+          C91 843 103 842 108 849C78 856 61 841 45 840
+          C30 839 24 847 7 844C24 815 9 788 12 758C15 715-13 672-42 647Z" />
+        <path fill="#472738" opacity=".8" d="M-5 687V282L20 215Q-3 307 15 360C-16 425 10 505 35 548C66 604 19 641 32 699C40 737 51 762 31 801Q37 766 23 740C32 792 15 808 33 836L10 840C24 814 9 787 12 758Q13 717-5 687Z" />
+        <path fill="#c17a64" opacity=".74" d="M67 738C41 704 38 675 55 631C47 681 59 700 67 738ZM34 657Q58 602 30 549Q78 602 34 657ZM29 508Q-6 432 14 382Q0 434 29 508Z" />
         <path stroke="#502b3a" strokeWidth="3" d="M21 693Q69 584 18 538M26 533Q-7 462 25 428M16 411Q13 432 41 417Q15 443 16 411ZM14 343Q6 287 27 257" />
-        <path stroke="#ffb995" strokeWidth="2" opacity=".66" d="M43 749Q26 701 54 633M50 617Q57 578 35 555M43 462Q15 417 29 393M9 483L17 512" />
+        <path stroke="#ffb995" strokeWidth="2" opacity=".66" d="M46 699Q36 678 54 633M50 617Q57 578 35 555M43 462Q15 417 29 393M9 483L17 512" />
       </g>
-      <g id="sakura-roots">
-        <ellipse cx="82" cy="845" rx="76" ry="12" fill="#d5897c" opacity=".18" />
-        <ellipse cx="69" cy="845" rx="52" ry="6" fill="#864943" opacity=".17" />
-        <path fill="#744049" stroke="#592d3a" strokeWidth="2.8" strokeLinejoin="round" d="M16 750Q26 824 10 844Q32 843 45 833Q58 855 91 859L77 842Q95 837 111 845Q129 851 150 840Q128 839 109 825C76 806 78 786 57 751" />
-        <path fill="#492537" d="M16 747Q32 823 10 844Q30 842 46 831Q66 858 91 859C48 827 61 805 29 759Z" />
-        <path fill="#ab6656" d="M38 722C42 789 62 806 80 819Q60 814 56 807Q70 831 106 833L128 840Q86 816 71 782Q54 761 38 722Z" />
-        <path stroke="#4e2936" strokeWidth="3" strokeLinecap="round" d="M36 765Q48 810 35 826M52 786Q57 809 80 828M67 819Q77 835 103 835" />
-        <path stroke="#e99a77" strokeWidth="2" strokeLinecap="round" d="M52 750Q75 804 90 815M76 823Q82 829 99 830" />
-        <use href="#sakura-petal" color="#f4a1b2" transform="translate(33 857) rotate(112) scale(.66)" />
-        <use href="#sakura-petal" color="#ee85a7" transform="translate(139 864) rotate(-78) scale(.76)" />
-        <use href="#sakura-petal" color="#f8afbd" transform="translate(87 873) rotate(73) scale(.51)" />
-        <use href="#sakura-flower" color="#ffc6d1" transform="translate(119 842) rotate(9) scale(.71 .55)" />
+      <g id="sakura-roots" strokeLinecap="round">
+        <path fill="#532c3d" d="M40 712C70 751 50 787 77 824C68 818 62 805 56 798Q59 822 82 837C38 820 47 797 49 774Q53 740 40 712Z" />
+        <path fill="#683642" d="M65 741C74 792 86 806 127 825C99 817 90 833 68 799Q76 803 79 804Q64 780 65 741Z" />
+        <path fill="#492537" d="M63 807C83 831 92 827 121 835Q99 842 82 835Q73 830 63 807Z" />
+        <path fill="#b5705b" d="M45 769C42 812 62 832 96 845C61 843 54 830 40 827Q29 821 45 769Z" />
+        <path stroke="#e99a77" strokeWidth="2.4" d="M65 713C81 755 62 793 116 812M41 792Q40 823 80 836M23 784Q25 817 15 832" />
+        <path fill="#86905c" d="M8 844Q9 834 5 824Q13 829 14 837Q15 826 24 820Q19 830 18 839Q26 832 35 835Q28 843 8 844ZM117 838Q124 831 122 818Q130 825 127 834Q138 815 151 817Q137 824 134 833Q145 826 154 835Q139 834 128 841Z" />
+        <path fill="#b0b77e" d="M9 844Q17 836 29 837Q21 843 9 844ZM121 839Q132 830 147 836Q134 842 121 839Z" />
+        <use href="#sakura-petal" color="#f4a1b2" transform="translate(40 851) rotate(110) scale(.6)" />
+        <use href="#sakura-petal" color="#ee85a7" transform="translate(145 850) rotate(-61) scale(.48)" />
+        <use href="#sakura-petal" color="#f8afbd" transform="translate(75 866) rotate(73) scale(.51)" />
+        <use href="#sakura-flower" color="#ffc6d1" transform="translate(118 847) rotate(-7) scale(.59 .4)" />
       </g>
     </defs>
   );
