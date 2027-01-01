@@ -47,9 +47,11 @@ const participation = [
 export function AchievementsSection() {
   return (
     <section id="achievements" className="wrap achievements" aria-labelledby="achievements-title">
-      <PrizeFlower />
-      <p className="hand">Highlights</p>
-      <h2 id="achievements-title">Awards &amp; <em>experience.</em></h2>
+      <header>
+        <PrizeFlower />
+        <p className="hand">Highlights</p>
+        <h2 id="achievements-title">Awards &amp; <em>experience.</em></h2>
+      </header>
       <div className="achievement-spread">
         <div className="writing-award">
           <a href={award} target="_blank" rel="noopener noreferrer" className="award-paper">

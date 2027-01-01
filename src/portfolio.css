@@ -53,7 +53,10 @@
 .connect-link, .primary-link, .social-circle, .text-link, .contact a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .connect-link, .primary-link, .social-circle { border-radius: 99px; font-weight: 600; }
 .connect-link { min-height: 44px; padding-inline: 20px; border: 1px solid var(--wine); color: var(--wine); }
-.introduction { display: grid; grid-template-columns: 1.08fr 1fr; gap: 4%; align-items: center; padding-block: clamp(68px, 6.6vw, 104px) clamp(80px, 8vw, 126px); }
+.introduction { display: grid; grid-template-columns: 1.08fr 1fr; gap: 4%; align-items: center; padding-block: clamp(162px, 14vw, 222px) clamp(64px, 5.3vw, 86px); }
+@media (min-width: 811px) {
+  .introduction { --gutter: 10vw; }
+}
 .greeting { display: flex; gap: 10px; align-items: center; width: fit-content; transform: rotate(-5deg); }
 .portfolio .greeting { font-size: clamp(1.8rem, 2.9vw, 2.65rem); margin: 0 0 24px -12px; }
 .greeting svg { width: .9em; }
@@ -136,7 +139,7 @@
 .video-filters button[aria-pressed="true"] { color: white; background: var(--wine); border-color: var(--wine); }
 .video-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 38px clamp(16px, 1.8vw, 26px); }
 .video-grid a { display: block; }
-.video-cover { position: relative; aspect-ratio: 336/492; background: var(--blush); overflow: hidden; border-radius: 14px; }
+.video-cover { aspect-ratio: 336/492; background: var(--blush); overflow: hidden; border-radius: 14px; }
 .video-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .video-platform, .video-play { position: absolute; display: flex; align-items: center; justify-content: center; background: #27171caa; color: white; }
 .video-platform { left: 12px; top: 12px; gap: 7px; line-height: 1; padding: 8px 11px; border-radius: 20px; font-size: .8rem; font-weight: 560; }
@@ -191,6 +194,7 @@
 .education li p { font-size: .925rem; color: var(--text); }
 .community { color: var(--text); }
 .ceremony { display: block; justify-self: center; width: min(84%, 392px); transform: rotate(4deg); padding: 16px 16px 12px; text-align: center; }
+.ceremony > a { display: block; }
 .ceremony img { width: 100%; height: auto; }
 .ceremony .hand { display: block; margin-top: 14px; font-size: clamp(1.25rem, 2.2vw, 1.75rem); color: var(--ink); }
 
@@ -216,13 +220,15 @@
 .contact :focus-visible { outline-color: white; }
 .colophon { padding-block: 25px; margin-top: clamp(56px, 6vw, 98px); border-top: 1px solid #ffffff45; font-size: .875rem; }
 
+@media (max-width: 1180px) {
+  .intro-actions { gap: 7px; }
+  .intro-actions .primary-link { padding-inline: 17px; margin-right: 1px; }
+  .intro-actions .social-circle { width: 42px; height: 42px; }
+}
 @media (max-width: 1090px) {
   .site-nav { gap: 10px; }
   .section-links { gap: 13px; font-size: .875rem; }
   .signature { width: 120px; }
-  .intro-actions { gap: 7px; }
-  .intro-actions .primary-link { padding-inline: 17px; margin-right: 1px; }
-  .intro-actions .social-circle { width: 42px; height: 42px; }
 }
 @media (max-width: 950px) {
   .portfolio { --gutter: 5vw; }
@@ -239,10 +245,6 @@
   .education { gap: 6%; }
   .journal li { flex-basis: 32%; }
 }
-@media (min-width: 811px) and (max-width: 900px) {
-  .intro-actions { gap: 5px; }
-  .intro-actions .primary-link { font-size: .9375rem; gap: 5px; padding-inline: 9px; margin-right: 0; }
-}
 @media (max-width: 810px) {
   .portfolio { --gutter: max(21px, 6vw); }
   .portfolio [id] { scroll-margin-top: 69px; }
@@ -255,7 +257,7 @@
   .mobile-links { display: grid; padding: 14px 0; position: absolute; top: 100%; inset-inline: calc(-1 * var(--gutter)); background: var(--paper); box-shadow: 0 12px 14px #3c212413; }
   .mobile-links a { padding: 12px var(--gutter); font-size: 1.0625rem; }
   .connect-link { min-height: 38px; padding-inline: 13px; font-size: .8125rem; gap: 6px; }
-  .introduction { display: flex; flex-direction: column; padding-block: 47px 64px; gap: 34px; }
+  .introduction { display: flex; flex-direction: column; padding-block: clamp(86px, 21vw, 154px) 64px; gap: 34px; }
   .intro-copy { width: 100%; text-align: center; }
   .portfolio .greeting { margin: 0 auto 18px; font-size: 1.875rem; }
   .introduction h1 { font-size: clamp(3.875rem, 16.8vw, 6.375rem); }
@@ -295,10 +297,16 @@
   .colophon { font-size: .75rem; gap: 6px; }
   .colophon a { gap: 3px; }
 }
-@media (max-width: 480px) {
-  .intro-actions { display: grid; grid-template-columns: repeat(4, 44px); justify-content: center; gap: 14px; }
-  .intro-actions .primary-link { grid-column: 1 / -1; justify-self: center; padding-inline: 22px; margin-right: 0; }
+@media (min-width: 811px) and (max-width: 1010px) {
+  .introduction { padding-top: 182px; }
+}
+@media (max-width: 480px), (min-width: 811px) and (max-width: 1010px) {
+  .intro-actions { display: grid; grid-template-columns: repeat(4, 44px); gap: 14px; }
+  .intro-actions .primary-link { grid-column: 1 / -1; padding-inline: 22px; margin-right: 0; justify-self: start; }
   .intro-actions .social-circle { width: 44px; height: 44px; }
+}
+@media (max-width: 480px) {
+  .intro-actions .primary-link { justify-self: center; }
 }
 @media (max-width: 450px) {
   .live-links { grid-template-columns: 1fr; }
@@ -309,7 +317,7 @@
   .video-grid a:hover img { transform: scale(1.035); }
   .journal li img, .ceremony, .keepsake, .project-art a { transition: transform .35s ease; }
   .journal a:hover img { transform: scale(1.045); }
-  .keepsake:hover, .ceremony:hover, .project-art a:hover { transform: rotate(0) translateY(-4px); }
+  .keepsake:hover, .ceremony:has(> a:hover), .project-art a:hover { transform: rotate(0) translateY(-4px); }
   .social-circle, .primary-link, .connect-link { transition: color .2s, background-color .2s; }
   .project-art img { animation: develop .35s ease-out; }
   @keyframes develop { from { opacity: .35; } }

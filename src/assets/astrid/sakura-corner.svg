@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 116" fill="none">
+  <defs>
+    <radialGradient id="pink">
+      <stop stop-color="#cf526c"/>
+      <stop offset=".56" stop-color="#ffaac1"/>
+      <stop offset="1" stop-color="#ffe0e4"/>
+    </radialGradient>
+    <path id="petal" d="M0 0C-6-2-16-10-10-19Q-8-23-3-24L0-20L4-24C18-19 11-5 0 0Z"/>
+    <g id="cherry">
+      <g stroke="#c26077" stroke-width="1.1" stroke-linejoin="round">
+        <use href="#petal"/>
+        <use href="#petal" transform="rotate(72)"/>
+        <use href="#petal" transform="rotate(144)"/>
+        <use href="#petal" transform="rotate(216)"/>
+        <use href="#petal" transform="rotate(288)"/>
+      </g>
+      <circle r="6" fill="#bc3e5b"/>
+      <circle r="8" stroke="#ffd579" stroke-width="3.5" stroke-dasharray="2 3"/>
+      <circle r="3" fill="#ffe49a"/>
+    </g>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M138 2Q124 16 76 12T9 22M136 6C122 32 139 62 111 111M43 11Q41 19 24 27M129 48Q117 42 106 62M123 81Q113 85 105 93" stroke="#915844" stroke-width="2.8"/>
+    <path d="M93 17Q63 12 57 34Q81 32 93 17ZM128 44Q105 42 101 66Q120 59 128 44ZM121 82Q132 91 115 108Z" fill="#a2ac78" stroke="#6a714b" stroke-width="1.4"/>
+    <path d="M10 16Q3 16 3 23Q3 27 10 26Q20 21 18 16ZM33 23Q20 19 21 31Q29 37 33 23ZM107 90Q93 87 98 100Q111 100 107 90Z" fill="#f2a2af" stroke="#b45d6e" stroke-width="1.4"/>
+  </g>
+  <use href="#cherry" fill="#fff2e8" transform="translate(62 16) rotate(20) scale(.59)"/>
+  <use href="#cherry" fill="#fff0ed" transform="translate(123 68) rotate(-9) scale(.63)"/>
+  <use href="#cherry" fill="url(#pink)" transform="translate(109 29) rotate(-18) scale(1.08)"/>
+  <path d="M79 40Q80 48 87 49Q80 50 79 59Q77 50 71 49Q77 48 79 40Z" fill="#ffe5a1" stroke="#ac6937"/>
+</svg>

@@ -28,6 +28,20 @@
 .lilac, .flower-trail span:nth-child(3n + 2) { --petal: #e7d7f3; --shaded: #c4a6dc; --vein: #895d99; }
 .ivory { --petal: #fffdf2; --shaded: #ffeddb; --vein: #b58365; }
 
+/* The trees belong to the opening spread. The falling petals follow the reader. */
+.sakura-garden { position: relative; isolation: isolate; overflow: clip; }
+.sakura-garden::before, .sakura-garden::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  width: min(29vw, 490px);
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+.sakura-garden::before { left: 0; background-image: url('./assets/astrid/sakura-left.webp'); }
+.sakura-garden::after { right: 0; background-image: url('./assets/astrid/sakura-right.webp'); }
+
 .introduction h1 em { position: relative; }
 .ink-stroke {
   position: absolute;
@@ -43,15 +57,18 @@
 }
 .flower-stickers { position: absolute; inset: 0; pointer-events: none; user-select: none; }
 .portfolio .flower-sticker {
-  position: absolute;
+  cursor: grab;
   pointer-events: auto;
   touch-action: none;
+  user-select: none;
+  border-radius: 40%;
+  -webkit-tap-highlight-color: transparent;
+}
+.flower-stickers .flower-sticker {
+  position: absolute;
   transform: translate(-50%, -50%);
-  cursor: grab;
   width: max(44px, 12%);
   aspect-ratio: 1;
-  border-radius: 50%;
-  -webkit-tap-highlight-color: transparent;
 }
 .portfolio .flower-sticker:active { cursor: grabbing; z-index: 1; }
 .flower-sticker svg { pointer-events: none; filter: drop-shadow(1px 3px 2px #a74a631f); }
@@ -74,17 +91,9 @@
 .flower-hint svg { width: 1.85em; margin-left: auto; }
 .flower-stickers:has(button[style]) .flower-hint { visibility: hidden; }
 
-/* Pressed flowers stay on their page even when the animated layer is paused. */
-.botanical {
-  display: block;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-  transform-origin: 50% 85%;
-  filter: drop-shadow(1px 3px 2px #58293418);
-}
+.botanical { display: block; width: 100%; height: auto; transform-origin: inherit; }
 .project-art, .video-section, .live-invite, .achievements, .journal header, .contact-main { position: relative; }
-.sprig { position: absolute; }
+.sprig { position: absolute; transform-origin: 50% 85%; }
 .project-art .sprig { width: 27%; bottom: 2%; left: -2.5%; transform: rotate(-8deg); }
 .ceremony .sprig {
   --petal: #ded1ee;
@@ -120,7 +129,7 @@
   transform: scaleX(-1) rotate(5deg);
   transform-origin: center;
 }
-.bouquet { width: 100%; }
+.bouquet { width: 100%; transform-origin: 50% 85%; }
 
 @media (min-width: 811px) {
   .contact-main { display: grid; grid-template-columns: 1fr 17% min(38%, 370px); gap: 3.5%; }
@@ -139,34 +148,62 @@
   .journal .vine { position: absolute; width: min(36%, 118px); top: -37px; right: 0; }
 }
 
-/* Everything outside the three draggable stickers is transparent to pointer input. */
+/* The two corners sit on the photo, beneath the platform and play controls. */
+:is(.video-cover, .journal li a > div) { position: relative; isolation: isolate; }
+:is(.video-cover, .journal li a > div)::before,
+:is(.video-cover, .journal li a > div)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: url('./assets/astrid/sakura-corner.svg') top right / min(33%, 100px) auto no-repeat;
+  pointer-events: none;
+}
+:is(.video-cover, .journal li a > div)::before {
+  outline: 1px solid #fff0cfc4;
+  outline-offset: -6px;
+}
+:is(.video-cover, .journal li a > div)::after { transform: rotate(180deg); }
+.video-platform, .video-play { z-index: 2; }
+
+/* Ambient effects never intercept clicks or dragging. */
 .flower-layer { position: fixed; inset: 0; overflow: clip; pointer-events: none; z-index: 2; contain: strict; }
 .cursor-bloom, .flower-trail span, .drifting-petal { position: absolute; top: 0; left: 0; pointer-events: none; }
 .cursor-bloom { width: 20px; height: 20px; transition: transform 115ms ease-out; }
 .cursor-bloom .blossom { rotate: -12deg; }
 .flower-trail span { width: 28px; height: 28px; margin: -14px; opacity: 0; }
-.drifting-petal {
-  --breeze: 22px;
-  height: 22px;
-  width: 13px;
-  left: 1.5%;
-  border-radius: 80% 22% 65% 36%;
-  background: linear-gradient(145deg, #f7bbca 20%, #d97792 100%);
+.drifting-petal.honey { left: 3%; --breeze: -19px; width: 24px; height: 24px; }
+.drifting-petal.lilac { left: auto; right: 3.5%; --breeze: 23px; width: 30px; height: 30px; }
+
+.sakura-rain { position: absolute; top: 85px; left: 0; width: min(29vw, 490px); }
+.sakura-rain.right { left: auto; right: 0; transform: scaleX(-1); }
+.sakura-rain i {
+  position: absolute;
+  left: 6%;
+  width: clamp(9px, 1.05vw, 16px);
+  aspect-ratio: .72;
+  border-radius: 70% 40% 75% 35%;
+  background: radial-gradient(ellipse at 25% 25%, #ffe0e8, #ef8eab 70%, #cb527d);
+  clip-path: polygon(0 0, 40% 0, 51% 16%, 69% 0, 100% 0, 100% 100%, 0 100%);
 }
-.drifting-petal:nth-child(2) { left: auto; right: 2%; --breeze: -26px; width: 10px; height: 17px; }
-.drifting-petal.honey { left: 3%; --breeze: -19px; background: none; width: 24px; height: 24px; }
-.drifting-petal.lilac { left: auto; right: 3.5%; --breeze: 23px; background: none; width: 30px; height: 30px; }
+.sakura-rain i:nth-child(2) { left: 36%; scale: .8; --fall: 12s; --delay: -5s; }
+.sakura-rain i:nth-child(3) { left: 14%; scale: 1.15; --fall: 15s; --delay: -11s; }
+.sakura-rain i:nth-child(4) { left: 70%; scale: .72; --fall: 11s; --delay: -4s; }
+.sakura-rain i:nth-child(5) { left: 22%; scale: .85; --fall: 13s; --delay: -2s; }
+.sakura-rain i:nth-child(6) { left: 53%; scale: .6; --fall: 14s; --delay: -10s; }
+.sakura-rain i:nth-child(7) { left: 4%; scale: .68; --fall: 10s; --delay: -8s; }
+.sakura-rain.right i { --offset: -3.8s; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .drifting-petal { animation: fall 19s -6s linear infinite; }
-  .drifting-petal:nth-child(2) { animation-duration: 21s; animation-delay: -15s; }
-  .drifting-petal:nth-child(3) { animation-duration: 25s; animation-delay: -19s; }
-  .drifting-petal:nth-child(4) { animation-duration: 23s; animation-delay: -4s; }
+  .sakura-rain i { animation: sakura-fall var(--fall, 12s) calc(var(--delay, -1s) + var(--offset, 0s)) linear infinite; }
+  .drifting-petal.honey { animation: fall 25s -19s linear infinite; }
+  .drifting-petal.lilac { animation: fall 23s -4s linear infinite; }
   .portfolio:has(.flower-layer) .flower-sticker .blossom { animation: hover-flower 6s ease-in-out infinite; }
   .portfolio:has(.flower-layer) .lilac .blossom { animation-duration: 7.5s; animation-delay: -3s; }
   .portfolio:has(.flower-layer) .pressed-flower { animation: sway 6.8s ease-in-out infinite; }
   .portfolio:has(.flower-layer) .botanical { animation: sway 8s ease-in-out infinite; }
-  .portfolio:has(.flower-layer) :is(.vine, .prize-flower) { animation-duration: 10s; animation-delay: -4s; }
+  .portfolio:has(.flower-layer) :is(.vine, .prize-flower) .botanical { animation-duration: 10s; animation-delay: -4s; }
   .portfolio:has(.flower-layer) .flower-sticker:is(:hover, :focus-visible, :active) svg { animation-play-state: paused; }
   .portfolio:has(.flower-layer) .star-sketch { animation: twinkle 5s -1s ease-in-out infinite; }
   .portfolio:has(.flower-layer) .ink-stroke path { stroke-dasharray: 400; animation: ink 1.2s ease-out both; }
@@ -180,6 +217,14 @@
       animation-range: entry 0% entry 65%;
     }
   }
+}
+@keyframes sakura-fall {
+  0% { transform: translate(0, 0) rotate(20deg); opacity: 0; }
+  13% { transform: translate(3vw, 12vh) rotate(90deg) rotateY(40deg); opacity: .88; }
+  32% { transform: translate(-1vw, 30vh) rotate(176deg) rotateY(140deg); opacity: .75; }
+  53% { transform: translate(4vw, 49vh) rotate(236deg) rotateY(65deg); opacity: .6; }
+  78% { transform: translate(1vw, 73vh) rotate(354deg) rotateY(200deg); opacity: .62; }
+  100% { transform: translate(5vw, 98vh) rotate(418deg); opacity: 0; }
 }
 @keyframes fall {
   0% { transform: translate(0, 7vh) rotate(0deg); opacity: 0; }
@@ -208,9 +253,13 @@
 @media (max-width: 810px) {
   .nav-actions { margin-left: auto; gap: 8px; }
   .flower-switch { height: 39px; width: 39px; }
-  .drifting-petal { --breeze: 4px; width: 9px; height: 15px; }
-  .drifting-petal:nth-child(2) { --breeze: -4px; }
-  .drifting-petal:nth-child(3), .drifting-petal:nth-child(4) { display: none; }
+  .sakura-garden::before, .sakura-garden::after {
+    width: 34vw;
+    height: min(82vw, 568px);
+    mask-image: linear-gradient(black 55%, transparent);
+  }
+  .sakura-rain { top: 69px; width: 30vw; }
+  .drifting-petal, .sakura-rain i:nth-child(n+6) { display: none; }
   .cursor-bloom { width: 16px; height: 16px; }
 }
 @media (max-width: 380px) {

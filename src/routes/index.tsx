@@ -17,7 +17,9 @@ function Index() {
     <div className="portfolio">
       <Navbar />
       <main>
-        <HeroSection />
+        <div className="sakura-garden">
+          <HeroSection />
+        </div>
         <WorkSection />
         <VideosSection />
         <AchievementsSection />

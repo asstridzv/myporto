@@ -34,9 +34,11 @@ export function VideosSection() {
 
   return (
     <section className="wrap video-section" id="videos" aria-labelledby="videos-title">
-      <FlowerVine />
-      <p className="hand">On camera</p>
-      <h2 id="videos-title">Reels &amp; <em>TikToks.</em></h2>
+      <header>
+        <FlowerVine />
+        <p className="hand">On camera</p>
+        <h2 id="videos-title">Reels &amp; <em>TikToks.</em></h2>
+      </header>
       <div className="video-filters" role="group" aria-label="Filter videos">
         {categories.map(category => (
           <button key={category} type="button" aria-pressed={active === category} aria-controls="video-list"

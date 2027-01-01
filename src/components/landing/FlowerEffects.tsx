@@ -5,6 +5,13 @@ import { Blossom } from './PressedFlower';
 const preference = 'astrid.flowers';
 const particleCount = 30;
 
+const petalDrift = (
+  <>
+    <div className="sakura-rain"><i /><i /><i /><i /><i /><i /><i /></div>
+    <div className="sakura-rain right"><i /><i /><i /><i /><i /><i /><i /></div>
+  </>
+);
+
 export function FlowerEffects() {
   const [paused, setPaused] = useState(true);
   const [reduced, setReduced] = useState(false);
@@ -124,8 +131,7 @@ export function FlowerEffects() {
       </button>
       {active && (
         <div className="flower-layer" ref={layer} aria-hidden="true">
-          <span className="drifting-petal" />
-          <span className="drifting-petal" />
+          {petalDrift}
           <span className="drifting-petal honey"><Blossom /></span>
           <span className="drifting-petal lilac"><Blossom /></span>
           <span className="cursor-bloom" hidden><Blossom /></span>

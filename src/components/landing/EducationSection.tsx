@@ -28,11 +28,13 @@ export function EducationSection() {
           In 2026, I became a <a className="text-link" href="https://www.instagram.com/asstridzv/reel/DfWMSC0z4t6/" target="_blank" rel="noopener noreferrer">Teman Farmasi Brand Ambassador <ArrowUpRight size={16} /></a>.
         </p>
       </div>
-      <a className="ceremony" href={postUrl(posts.yudisium)} target="_blank" rel="noopener noreferrer">
-        <img src={yudisium} loading="lazy" alt="Astrid holding her folder at the Faculty of Health yudisium ceremony" width="920" height="1155" />
-        <span className="hand">Yudisium, 26 Sept 2026</span>
+      <div className="ceremony">
+        <a href={postUrl(posts.yudisium)} target="_blank" rel="noopener noreferrer">
+          <img src={yudisium} loading="lazy" alt="Astrid holding her folder at the Faculty of Health yudisium ceremony" width="920" height="1155" />
+          <span className="hand">Yudisium, 26 Sept 2026</span>
+        </a>
         <FlowerSprig />
-      </a>
+      </div>
     </section>
   );
 }
