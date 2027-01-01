@@ -1,58 +1,19 @@
-import { useEffect, useState } from "react";
+import image from "@/assets/social-post.jpg";
 import {
   Instagram, Linkedin, Twitter, Facebook, Heart, MessageCircle,
-  Send, Bookmark, MoreHorizontal, Share2, ThumbsUp, MessageSquare,
-  Repeat, Globe
+  Send, Bookmark, Share2, ThumbsUp, Repeat,
 } from "lucide-react";
 
-interface PreviewCardProps {
-  platform: "instagram" | "linkedin" | "x" | "facebook";
-}
+const profiles = {
+  instagram: { Icon: Instagram, iconColor: "text-pink-500", handle: "sarahcreates" },
+  linkedin: { Icon: Linkedin, iconColor: "text-blue-600", handle: "Content Strategist · 2h" },
+  x: { Icon: Twitter, iconColor: "text-black", handle: "@sarahcreates · 3h" },
+  facebook: { Icon: Facebook, iconColor: "text-blue-600", handle: "Just now · 🌐" },
+};
 
-export function PreviewCard({ platform }: PreviewCardProps) {
-  const [data, setData] = useState({
-    display_name: "",
-    handle: "",
-    content_text: "",
-    image_url: ""
-  });
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    (async () => {
-      try {
-        const { supabase } = await import("@/integrations/supabase/client");
-        const { data: featureData } = await supabase
-          .from("feature_previews")
-          .select("*")
-          .eq("platform", platform)
-          .single();
-
-        if (featureData) {
-          setData({
-            display_name: featureData.display_name,
-            handle: featureData.handle,
-            content_text: featureData.content_text,
-            image_url: featureData.image_url
-          });
-        }
-      } catch (e) {
-        console.error("Failed to fetch feature data", e);
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, [platform]);
-
-  const renderContent = () => {
-    const displayName = data.display_name || "Sarah Chen";
-    const handle = data.handle || (platform === "instagram" ? "sarahcreates" : platform === "linkedin" ? "Content Strategist · 2h" : platform === "x" ? "@sarahcreates · 3h" : "Just now · 🌐");
-    const text = data.content_text || "The future of social media management is here. Simple, fast, and unified.";
-    const image = data.image_url || "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&auto=format&fit=crop&q=60";
-
+export function PreviewCard({ platform }: { platform: keyof typeof profiles }) {
+    const { Icon, iconColor, handle } = profiles[platform];
     const dims = platform === "linkedin" ? "1200×1200" : "1080×1080";
-    const Icon = platform === "instagram" ? Instagram : platform === "linkedin" ? Linkedin : platform === "x" ? Twitter : Facebook;
-    const iconColor = platform === "instagram" ? "text-pink-500" : platform === "linkedin" ? "text-blue-600" : platform === "x" ? "text-black" : "text-blue-600";
 
     return (
       <div className="flex flex-col h-full bg-white border-r border-border/50 last:border-0 min-h-[550px]">
@@ -73,7 +34,7 @@ export function PreviewCard({ platform }: PreviewCardProps) {
               <img src={image} alt="" className="w-full h-full object-cover" />
             </div>
             <div className="overflow-hidden">
-              <p className="text-[13px] font-bold text-gray-900 leading-tight truncate">{displayName}</p>
+              <p className="text-[13px] font-bold text-gray-900 leading-tight truncate">Sarah Chen</p>
               <p className="text-[11px] text-gray-500 leading-tight truncate">{handle}</p>
             </div>
           </div>
@@ -81,7 +42,7 @@ export function PreviewCard({ platform }: PreviewCardProps) {
           {/* Text Content */}
           <div className="flex-1 min-h-[80px]">
             <p className="text-[12px] text-gray-800 leading-[1.5] line-clamp-6 mb-4">
-              {text}
+              The future of social media management is here. Simple, fast, and unified.
             </p>
           </div>
 
@@ -122,11 +83,4 @@ export function PreviewCard({ platform }: PreviewCardProps) {
         </div>
       </div>
     );
-  };
-
-  if (loading) return (
-    <div className="flex-1 h-[550px] bg-white animate-pulse border-r border-border/50 last:border-0" />
-  );
-
-  return renderContent();
 }

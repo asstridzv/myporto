@@ -1,5 +1,4 @@
 import { Outlet, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/hooks/useAuth";
 
 import "../styles.css";
 
@@ -16,8 +15,8 @@ export const Route = createRootRoute({
       { property: "og:type", content: "website" },
       { name: "twitter:title", content: "Astrid Ekaningsih — Portfolio" },
       { name: "twitter:description", content: "Portfolio of Astrid Ekaningsih. See exactly how content renders on Instagram, LinkedIn, X, and Facebook before you publish." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/b9uXYmgdTyWTYhHfslbu4ZrHRZ73/social-images/social-1775640762687-pinpost.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/b9uXYmgdTyWTYhHfslbu4ZrHRZ73/social-images/social-1775640762687-pinpost.webp" },
+      { property: "og:image", content: "https://asstridzv.site/social-preview.webp" },
+      { name: "twitter:image", content: "https://asstridzv.site/social-preview.webp" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "google-site-verification", content: "googlea769583200c6706d" },
       { name: "keywords", content: "Astrid Ekaningsih, Astrid Ekaningsih Portfolio, Social Media Marketing, Content Preview Tool, Social Sight Pro, Digital Creator Portfolio" },
@@ -27,7 +26,7 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootShell,
-  component: RootComponent,
+  component: Outlet,
   notFoundComponent: () => (
     <div className="flex h-screen w-full flex-col items-center justify-center gap-4 bg-background px-6 text-center">
       <h1 className="text-6xl font-bold text-primary">404</h1>
@@ -51,13 +50,5 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <Scripts />
       </body>
     </html>
-  );
-}
-
-function RootComponent() {
-  return (
-    <AuthProvider>
-      <Outlet />
-    </AuthProvider>
   );
 }

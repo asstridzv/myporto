@@ -1,11 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
-import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useRef } from "react";
 import logoPinpost from "@/assets/logo-pinpost.png";
 
 export function Navbar() {
-  const { user } = useAuth();
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -33,27 +30,9 @@ export function Navbar() {
           <img src={logoPinpost} alt="Astrid Ekaningsih" className="h-14 w-auto" />
         </Link>
 
-        <div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-          <a href="#features" className="transition-colors hover:text-foreground">Features</a>
-          <a href="#how-it-works" className="transition-colors hover:text-foreground">How it works</a>
-          <a href="#" className="transition-colors hover:text-foreground">Pricing</a>
-        </div>
-
-        <div className="flex items-center gap-3">
-          {user ? (
-            <Button size="sm" asChild>
-              <Link to="/editor">Open editor</Link>
-            </Button>
-          ) : (
-            <>
-              <Button variant="ghost" size="sm" asChild>
-                <Link to="/login">Log in</Link>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <Link to="/login">Sign up free</Link>
-              </Button>
-            </>
-          )}
+        <div className="flex items-center gap-4 text-sm text-muted-foreground md:gap-8">
+          <a href="#features" className="transition-colors hover:text-foreground">Live preview</a>
+          <a href="#how-it-works" className="transition-colors hover:text-foreground">Education</a>
         </div>
       </div>
     </nav>

@@ -1,15 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
 import { SocialCarousel } from "./SocialCarousel";
 import logoPinpost from "@/assets/logo-pinpost.png";
 
-
 export function HeroSection() {
-  const { user } = useAuth();
-  const ctaLink = user ? "/editor" : "/login";
-
   return (
     <section className="relative overflow-hidden pt-20 pb-24 md:pt-28 md:pb-32">
       {/* Blue tint layer */}
@@ -46,8 +38,6 @@ export function HeroSection() {
           >
             Preview my content across Instagram, LinkedIn, X, and Facebook.
           </p>
-
-
         </div>
       </div>
 
