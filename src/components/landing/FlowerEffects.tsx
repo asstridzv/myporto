@@ -12,6 +12,65 @@ const petalDrift = (
   </>
 );
 
+function cursorWind() {
+  const visible = new Map<SVGElement, number>();
+  function calm(plant: SVGElement) {
+    plant.style.removeProperty('--gust-x');
+    plant.style.removeProperty('--gust-y');
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const plant = entry.target as SVGElement;
+      if (entry.isIntersecting) {
+        const rect = entry.boundingClientRect;
+        visible.set(plant, rect.left + rect.width / 2);
+      } else {
+        visible.delete(plant);
+        calm(plant);
+      }
+    }
+  });
+  document.querySelectorAll('.sakura-tree, .flower-sticker > svg').forEach(plant => observer.observe(plant));
+
+  let px = 0, py = 0, last = 0, timer = 0;
+  function settle() {
+    clearTimeout(timer);
+    timer = 0;
+    visible.forEach((_, plant) => calm(plant));
+  }
+
+  function move(x: number, y: number, time: number) {
+    // Sample velocity independently of the cursor trail. CSS carries the
+    // impulse through the joints and eases it back to the ambient breeze.
+    const elapsed = time - last;
+    if (timer && elapsed < 45) return;
+    const dx = x - px, dy = y - py;
+    const first = !last;
+    px = x;
+    py = y;
+    last = time;
+    if (first || (!dx && !dy) || !visible.size) return;
+    const distance = Math.max(Math.hypot(dx, dy), Math.min(60, elapsed * .85));
+    const width = window.innerWidth;
+    for (const [plant, center] of visible) {
+      const strength = (1 - Math.min(.7, Math.abs(x - center) / width)) / distance;
+      plant.style.setProperty('--gust-x', (dx * strength).toFixed(3));
+      plant.style.setProperty('--gust-y', (dy * strength).toFixed(3));
+    }
+    clearTimeout(timer);
+    timer = window.setTimeout(settle, 150);
+  }
+
+  return {
+    move,
+    reset() {
+      last = 0;
+      settle();
+    },
+    disconnect() { observer.disconnect(); },
+  };
+}
+
 export function FlowerEffects() {
   const [paused, setPaused] = useState(true);
   const [reduced, setReduced] = useState(false);
@@ -47,6 +106,7 @@ export function FlowerEffects() {
     const follower = field.querySelector<HTMLElement>('.cursor-bloom')!;
     const particles = field.querySelectorAll<HTMLElement>('.flower-trail > span');
     const animations: Animation[] = [];
+    const wind = cursorWind();
     let cursor = 0;
     let x = 0, y = 0, lastX = -100, lastY = -100, lastTime = -100;
     let frame = 0;
@@ -66,6 +126,7 @@ export function FlowerEffects() {
 
     function follow(time: number) {
       frame = 0;
+      wind.move(x, y, time);
       follower.style.transform = `translate(${x + 10}px, ${y + 12}px)`;
       follower.hidden = false;
       if (time - lastTime < 42 || (x - lastX) ** 2 + (y - lastY) ** 2 < 28 ** 2) return;
@@ -84,6 +145,7 @@ export function FlowerEffects() {
 
     function leave() {
       cancelAnimationFrame(frame);
+      wind.reset();
       frame = 0;
       follower.hidden = true;
     }
@@ -117,6 +179,7 @@ export function FlowerEffects() {
       document.removeEventListener('pointerleave', leave);
       window.removeEventListener('blur', leave);
       leave();
+      wind.disconnect();
       for (const animation of animations) animation.cancel();
     };
   }, [active]);

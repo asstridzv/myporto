@@ -52,11 +52,24 @@ function SakuraArtwork() {
         <path d="M20 29h.1M50 7h.1M91 4h.1M52 40h.1" stroke="#d85c7b" strokeWidth="10" strokeLinecap="round" />
       </g>
       <g id="sakura-trunk">
-        <path fill="url(#sakura-wood)" stroke="#5c323b" strokeWidth="3" d="M-42 902V209Q4 197 14 148Q36 193 19 244L41 231C40 291 11 325 30 386Q35 403 56 409Q46 437 34 444Q23 481 52 537Q87 581 64 641Q38 713 58 764Q67 785 70 820Q72 863 105 902Z" />
-        <path fill="#472738" opacity=".76" d="M-5 900V282L20 215Q-3 307 15 360C-16 425 10 505 35 548Q67 602 28 665Q4 769 36 808Q41 891 65 900Z" />
-        <path fill="#c17a64" opacity=".74" d="M15 896Q-9 844 7 766Q6 832 33 865L52 900ZM58 865Q28 804 37 724Q39 784 52 795ZM34 657Q58 602 30 549Q78 602 34 657ZM29 508Q-6 432 14 382Q0 434 29 508Z" />
-        <path stroke="#502b3a" strokeWidth="3" d="M25 888Q-2 832 10 744M21 693Q69 584 18 538M26 533Q-7 462 25 428M16 411Q13 432 41 417Q15 443 16 411ZM14 343Q6 287 27 257M48 741L51 767" />
-        <path stroke="#ffb995" strokeWidth="2" opacity=".66" d="M80 883Q61 851 59 810M41 778Q24 701 54 633M50 617Q57 578 35 555M43 462Q15 417 29 393M9 483L17 512" />
+        <path fill="url(#sakura-wood)" stroke="#5c323b" strokeWidth="3" d="M-42 650V209Q4 197 14 148Q36 193 19 244L41 231C40 291 11 325 30 386Q35 403 56 409Q46 437 34 444Q23 481 52 537Q87 581 64 641Q41 706 60 760L19 773Q8 699-42 650Z" />
+        <path fill="#472738" opacity=".76" d="M-5 699V282L20 215Q-3 307 15 360C-16 425 10 505 35 548Q67 602 28 665Q9 714 37 765L20 775Q15 732-5 699Z" />
+        <path fill="#c17a64" opacity=".74" d="M56 760Q30 728 42 679Q40 718 56 760ZM34 657Q58 602 30 549Q78 602 34 657ZM29 508Q-6 432 14 382Q0 434 29 508Z" />
+        <path stroke="#502b3a" strokeWidth="3" d="M21 693Q69 584 18 538M26 533Q-7 462 25 428M16 411Q13 432 41 417Q15 443 16 411ZM14 343Q6 287 27 257" />
+        <path stroke="#ffb995" strokeWidth="2" opacity=".66" d="M43 749Q26 701 54 633M50 617Q57 578 35 555M43 462Q15 417 29 393M9 483L17 512" />
+      </g>
+      <g id="sakura-roots">
+        <ellipse cx="82" cy="845" rx="76" ry="12" fill="#d5897c" opacity=".18" />
+        <ellipse cx="69" cy="845" rx="52" ry="6" fill="#864943" opacity=".17" />
+        <path fill="#744049" stroke="#592d3a" strokeWidth="2.8" strokeLinejoin="round" d="M16 750Q26 824 10 844Q32 843 45 833Q58 855 91 859L77 842Q95 837 111 845Q129 851 150 840Q128 839 109 825C76 806 78 786 57 751" />
+        <path fill="#492537" d="M16 747Q32 823 10 844Q30 842 46 831Q66 858 91 859C48 827 61 805 29 759Z" />
+        <path fill="#ab6656" d="M38 722C42 789 62 806 80 819Q60 814 56 807Q70 831 106 833L128 840Q86 816 71 782Q54 761 38 722Z" />
+        <path stroke="#4e2936" strokeWidth="3" strokeLinecap="round" d="M36 765Q48 810 35 826M52 786Q57 809 80 828M67 819Q77 835 103 835" />
+        <path stroke="#e99a77" strokeWidth="2" strokeLinecap="round" d="M52 750Q75 804 90 815M76 823Q82 829 99 830" />
+        <use href="#sakura-petal" color="#f4a1b2" transform="translate(33 857) rotate(112) scale(.66)" />
+        <use href="#sakura-petal" color="#ee85a7" transform="translate(139 864) rotate(-78) scale(.76)" />
+        <use href="#sakura-petal" color="#f8afbd" transform="translate(87 873) rotate(73) scale(.51)" />
+        <use href="#sakura-flower" color="#ffc6d1" transform="translate(119 842) rotate(9) scale(.71 .55)" />
       </g>
     </defs>
   );
@@ -138,6 +151,7 @@ function SakuraTree({ east = false }: { east?: boolean }) {
       </g>
       <g className="bark">
         <use href="#sakura-trunk" />
+        <g className="roots"><use href="#sakura-roots" /></g>
         <path d="M9 206Q14 125-10 81Q31 112 20 191Z" fill="#663742" />
         {east && <use href="#sakura-posy" transform="translate(46 410) rotate(-28) scale(.57)" />}
       </g>
