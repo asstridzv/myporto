@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import yudisium from '@/assets/astrid/yudisium.webp';
 import { posts, postUrl } from './portfolio';
+import { FlowerSprig } from './SectionFlowers';
 
 const education = [
   { years: '2023–2026', school: 'Bumigora University', note: 'Pharmacy · Faculty of Health' },
@@ -30,6 +31,7 @@ export function EducationSection() {
       <a className="ceremony" href={postUrl(posts.yudisium)} target="_blank" rel="noopener noreferrer">
         <img src={yudisium} loading="lazy" alt="Astrid holding her folder at the Faculty of Health yudisium ceremony" width="920" height="1155" />
         <span className="hand">Yudisium, 26 Sept 2026</span>
+        <FlowerSprig />
       </a>
     </section>
   );

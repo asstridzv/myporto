@@ -1,5 +1,6 @@
 import { ArrowUp, ArrowUpRight, Instagram, Linkedin } from 'lucide-react';
 import { discord, instagram, linkedin, tiktok } from './portfolio';
+import { Bouquet } from './SectionFlowers';
 
 export function FooterSection() {
   return (
@@ -10,6 +11,7 @@ export function FooterSection() {
             <h2>Let’s <em>connect.</em></h2>
             <p>Have an idea for a collaboration, a campus event or a video? Send me a message.</p>
           </div>
+          <Bouquet />
           <div className="contact-links">
             <a href={instagram} target="_blank" rel="noopener noreferrer"><Instagram size={19} /> Instagram · @asstridzv <ArrowUpRight size={19} /></a>
             <a href={tiktok} target="_blank" rel="noopener noreferrer"><span className="social-mark tiktok-mark" /> TikTok · @asstridzv <ArrowUpRight size={19} /></a>

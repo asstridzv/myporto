@@ -26,6 +26,7 @@
 .blossom { display: block; width: 100%; height: 100%; }
 .honey, .flower-trail span:nth-child(3n) { --petal: #fff3ca; --shaded: #ffd078; --vein: #ad6934; }
 .lilac, .flower-trail span:nth-child(3n + 2) { --petal: #e7d7f3; --shaded: #c4a6dc; --vein: #895d99; }
+.ivory { --petal: #fffdf2; --shaded: #ffeddb; --vein: #b58365; }
 
 .introduction h1 em { position: relative; }
 .ink-stroke {
@@ -73,6 +74,71 @@
 .flower-hint svg { width: 1.85em; margin-left: auto; }
 .flower-stickers:has(button[style]) .flower-hint { visibility: hidden; }
 
+/* Pressed flowers stay on their page even when the animated layer is paused. */
+.botanical {
+  display: block;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 50% 85%;
+  filter: drop-shadow(1px 3px 2px #58293418);
+}
+.project-art, .video-section, .live-invite, .achievements, .journal header, .contact-main { position: relative; }
+.sprig { position: absolute; }
+.project-art .sprig { width: 27%; bottom: 2%; left: -2.5%; transform: rotate(-8deg); }
+.ceremony .sprig {
+  --petal: #ded1ee;
+  --shaded: #c7a5db;
+  --vein: #855193;
+  width: 32%;
+  left: -13%;
+  bottom: 22%;
+  transform: scaleX(-1) rotate(12deg);
+}
+.video-section .vine {
+  position: absolute;
+  right: 2%;
+  top: clamp(56px, 6.8vw, 106px);
+  width: clamp(185px, 25vw, 326px);
+  transform: rotate(-9deg);
+  transform-origin: 50% 50%;
+}
+.live-invite .pin { position: absolute; width: clamp(55px, 6vw, 81px); right: -12px; top: -34px; }
+.prize-flower {
+  position: absolute;
+  top: clamp(50px, 6vw, 96px);
+  right: 5%;
+  width: clamp(96px, 10vw, 140px);
+  transform: rotate(10deg);
+  transform-origin: 50% 22%;
+}
+.journal .vine {
+  --petal: #ffcfbd;
+  --shaded: #ed998c;
+  --vein: #ae5a52;
+  width: min(29%, 245px);
+  transform: scaleX(-1) rotate(5deg);
+  transform-origin: center;
+}
+.bouquet { width: 100%; }
+
+@media (min-width: 811px) {
+  .contact-main { display: grid; grid-template-columns: 1fr 17% min(38%, 370px); gap: 3.5%; }
+  .contact-links { width: 100%; }
+}
+@media (max-width: 810px) {
+  .project-art .sprig { width: 25%; left: 1%; }
+  .live-invite .pin { width: 50px; top: -26px; right: -6px; }
+  .contact-main { --bouquet-width: clamp(70px, 20vw, 108px); }
+  .contact-main h2 { margin-right: calc(var(--bouquet-width) + 12px); min-height: calc(var(--bouquet-width) - 12px); }
+  .bouquet { position: absolute; top: -16px; right: 0; width: var(--bouquet-width); }
+}
+@media (max-width: 640px) {
+  .video-section .vine { width: min(37%, 148px); top: 37px; right: 0; }
+  .prize-flower { width: 66px; top: 20px; }
+  .journal .vine { position: absolute; width: min(36%, 118px); top: -37px; right: 0; }
+}
+
 /* Everything outside the three draggable stickers is transparent to pointer input. */
 .flower-layer { position: fixed; inset: 0; overflow: clip; pointer-events: none; z-index: 2; contain: strict; }
 .cursor-bloom, .flower-trail span, .drifting-petal { position: absolute; top: 0; left: 0; pointer-events: none; }
@@ -99,6 +165,8 @@
   .portfolio:has(.flower-layer) .flower-sticker .blossom { animation: hover-flower 6s ease-in-out infinite; }
   .portfolio:has(.flower-layer) .lilac .blossom { animation-duration: 7.5s; animation-delay: -3s; }
   .portfolio:has(.flower-layer) .pressed-flower { animation: sway 6.8s ease-in-out infinite; }
+  .portfolio:has(.flower-layer) .botanical { animation: sway 8s ease-in-out infinite; }
+  .portfolio:has(.flower-layer) :is(.vine, .prize-flower) { animation-duration: 10s; animation-delay: -4s; }
   .portfolio:has(.flower-layer) .flower-sticker:is(:hover, :focus-visible, :active) svg { animation-play-state: paused; }
   .portfolio:has(.flower-layer) .star-sketch { animation: twinkle 5s -1s ease-in-out infinite; }
   .portfolio:has(.flower-layer) .ink-stroke path { stroke-dasharray: 400; animation: ink 1.2s ease-out both; }

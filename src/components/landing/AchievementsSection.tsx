@@ -1,5 +1,6 @@
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import certificate from '@/assets/astrid/corisindo.webp';
+import { PrizeFlower } from './SectionFlowers';
 
 const post = 'https://www.linkedin.com/posts/astridekaningsih_';
 const award = `${post}ai-bigdata-innovation-activity-7375803851536420864-wU5-`;
@@ -46,6 +47,7 @@ const participation = [
 export function AchievementsSection() {
   return (
     <section id="achievements" className="wrap achievements" aria-labelledby="achievements-title">
+      <PrizeFlower />
       <p className="hand">Highlights</p>
       <h2 id="achievements-title">Awards &amp; <em>experience.</em></h2>
       <div className="achievement-spread">

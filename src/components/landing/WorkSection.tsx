@@ -5,6 +5,7 @@ import ambassador from '@/assets/astrid/ambassador.webp';
 import workshops from '@/assets/astrid/workshops.webp';
 import recap from '@/assets/astrid/recap.webp';
 import { posts, postUrl } from './portfolio';
+import { FlowerSprig } from './SectionFlowers';
 
 const projects = [
   {
@@ -51,6 +52,7 @@ export function WorkSection() {
           <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on Instagram`}>
             <img key={project.image} src={project.image} alt={project.alt} loading="lazy" />
           </a>
+          <FlowerSprig />
         </figure>
         <div className="project-list">
           {projects.map((entry, index) => {

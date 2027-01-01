@@ -9,6 +9,7 @@ import lab from '@/assets/astrid/lab.webp';
 import session from '@/assets/astrid/gsa-session.webp';
 import qji from '@/assets/astrid/qji.webp';
 import { discord, instagram, tiktok } from './portfolio';
+import { FlowerPin, FlowerVine } from './SectionFlowers';
 
 const categories = ['All videos', 'Endorsements', 'Pharmacy', 'Campus', 'Lifestyle'] as const;
 type Category = typeof categories[number];
@@ -33,6 +34,7 @@ export function VideosSection() {
 
   return (
     <section className="wrap video-section" id="videos" aria-labelledby="videos-title">
+      <FlowerVine />
       <p className="hand">On camera</p>
       <h2 id="videos-title">Reels &amp; <em>TikToks.</em></h2>
       <div className="video-filters" role="group" aria-label="Filter videos">
@@ -68,6 +70,7 @@ export function VideosSection() {
           onClick={() => setExpanded(!expanded)}>{expanded ? 'Show fewer videos' : `Show all ${videos.length} videos`}</button>
       )}
       <div className="live-invite" id="live">
+        <FlowerPin />
         <Gamepad2 className="live-gamepad" size={62} strokeWidth={1.35} aria-hidden="true" />
         <div>
           <h3>TikTok LIVE <em>with @asstridzv</em></h3>

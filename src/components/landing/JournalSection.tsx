@@ -6,6 +6,7 @@ import menataHati from '@/assets/astrid/menata-hati.webp';
 import coffee from '@/assets/astrid/coffee.webp';
 import coast from '@/assets/astrid/coast.webp';
 import { posts, postUrl } from './portfolio';
+import { FlowerVine } from './SectionFlowers';
 
 const moments = [
   { post: posts.mandalika, date: '25 Dec 2026', title: 'Back in Mandalika', image: mandalika, alt: 'A seaside portrait on the rocks at Mandalika' },
@@ -36,6 +37,7 @@ export function JournalSection() {
             <p className="hand">Photo journal</p>
             <h2 id="journal-heading">Outside <em>class.</em></h2>
           </div>
+          <FlowerVine />
           <div className="journal-controls">
             <button type="button" className="social-circle" aria-label="Previous photos" onClick={() => move(-1)}><ArrowLeft size={20} /></button>
             <button type="button" className="social-circle" aria-label="Next photos" onClick={() => move(1)}><ArrowRight size={20} /></button>
