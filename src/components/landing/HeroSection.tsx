@@ -2,7 +2,7 @@ import { ArrowDown, Instagram, Linkedin } from 'lucide-react';
 import portrait from '@/assets/astrid/portrait.webp';
 import campus from '@/assets/astrid/campus.webp';
 import { PressedFlower } from './PressedFlower';
-import { instagram, linkedin, posts, postUrl } from './portfolio';
+import { discord, instagram, linkedin, posts, postUrl, tiktok } from './portfolio';
 
 export function HeroSection() {
   return (
@@ -22,6 +22,8 @@ export function HeroSection() {
           <a className="primary-link" href="#features">Explore my work <ArrowDown size={18} /></a>
           <a className="social-circle" href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Astrid on Instagram"><Instagram size={20} /></a>
           <a className="social-circle" href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="Astrid on LinkedIn"><Linkedin size={19} /></a>
+          <a className="social-circle" href={tiktok} target="_blank" rel="noopener noreferrer" aria-label="Astrid on TikTok"><span className="social-mark tiktok-mark" /></a>
+          <a className="social-circle" href={discord} target="_blank" rel="noopener noreferrer" aria-label="Join Astrid’s Discord community"><span className="social-mark discord-mark" /></a>
         </div>
       </div>
       <div className="portrait-art">

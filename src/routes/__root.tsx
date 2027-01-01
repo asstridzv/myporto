@@ -4,7 +4,7 @@ import "../styles.css";
 import "../portfolio.css";
 
 const title = "Astrid Ekaningsih — Pharmacy & Google Student Ambassador 2026";
-const description = "Explore Astrid’s pharmacy packaging project, her 2026 Google Student Ambassador journey at Bumigora University, and her photo journal from Lombok.";
+const description = "Explore Astrid Ekaningsih’s pharmacy projects, CORISINDO short story award, 2026 Google Student Ambassador work, brand videos and TikTok livestreams.";
 
 export const Route = createRootRoute({
   head: () => ({

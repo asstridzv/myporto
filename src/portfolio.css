@@ -47,7 +47,7 @@
 .masthead { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid var(--hairline); background: var(--paper); }
 .site-nav { position: relative; height: 84px; display: flex; justify-content: space-between; align-items: center; gap: 22px; font-size: .945rem; font-weight: 550; }
 .signature { width: 140px; height: auto; }
-.section-links { display: flex; gap: clamp(22px, 3.1vw, 52px); }
+.section-links { display: flex; gap: clamp(16px, 2.1vw, 34px); white-space: nowrap; }
 .site-nav details { display: none; }
 .section-links a:hover, .mobile-links a:hover { color: var(--rose); }
 .connect-link, .primary-link, .social-circle, .text-link, .contact a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
@@ -60,7 +60,10 @@
 .introduction h1 { font-size: clamp(5rem, 8.65vw, 8.3rem); letter-spacing: -.064em; line-height: .91; }
 .introduction h1 em { letter-spacing: -.065em; }
 .intro-bio { margin-top: 26px; max-width: 45ch; font-size: clamp(1rem, 1.3vw, 1.1875rem); color: var(--text); text-wrap: pretty; line-height: 1.7; }
-.intro-actions { display: flex; align-items: center; gap: 11px; margin-top: 32px; }
+.intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.social-mark { display: inline-block; flex: none; width: 20px; height: 20px; background: currentColor; }
+.discord-mark { mask: url('./assets/discord.svg') center/contain no-repeat; }
+.tiktok-mark { mask: url('./assets/tiktok.svg') center/contain no-repeat; }
 .primary-link { padding: 0 24px; min-height: 52px; background: var(--wine); color: white; margin-right: 8px; }
 .social-circle { width: 48px; height: 48px; color: var(--wine); border: 1px solid #8c2d4850; }
 .primary-link:hover { background: #651b36; }
@@ -90,7 +93,7 @@
 }
 .portfolio .keepsake span { color: var(--ink); font-size: clamp(1.125rem, 1.6vw, 1.45rem); }
 
-.work-section, .education, .journal { padding-block: clamp(76px, 8vw, 126px); }
+.work-section, .video-section, .achievements, .education, .journal { padding-block: clamp(76px, 8vw, 126px); }
 .work-section { background-color: var(--blush); }
 .work-layout { display: grid; grid-template-columns: .94fr 1fr; grid-template-rows: auto 1fr; gap: 24px 9%; }
 .work-layout h2 { max-width: 15ch; }
@@ -120,6 +123,66 @@
 .text-link { gap: 6px; font-weight: 650; color: var(--wine); border-bottom: 1px solid currentColor; }
 .text-link:hover { color: var(--rose); }
 
+.video-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 32px; }
+.video-filters button {
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 40px;
+  font-size: .925rem;
+  font-weight: 570;
+  color: var(--wine);
+}
+.video-filters button:hover { border-color: var(--wine); }
+.video-filters button[aria-pressed="true"] { color: white; background: var(--wine); border-color: var(--wine); }
+.video-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 38px clamp(16px, 1.8vw, 26px); }
+.video-grid a { display: block; }
+.video-cover { position: relative; aspect-ratio: 336/492; background: var(--blush); overflow: hidden; border-radius: 14px; }
+.video-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-platform, .video-play { position: absolute; display: flex; align-items: center; justify-content: center; background: #27171caa; color: white; }
+.video-platform { left: 12px; top: 12px; gap: 7px; line-height: 1; padding: 8px 11px; border-radius: 20px; font-size: .8rem; font-weight: 560; }
+.video-platform .social-mark { width: 14px; height: 14px; }
+.video-play { left: 50%; top: 50%; transform: translate(-50%,-50%); width: 15%; aspect-ratio: 1; border-radius: 50%; padding-left: 2px; }
+.video-play svg { width: 48%; }
+.video-category { display: block; color: var(--wine); margin: 13px 0 3px; font-size: .825rem; font-weight: 550; }
+.video-grid h3 { display: flex; justify-content: space-between; gap: 8px; font-weight: 640; font-size: 1.075rem; line-height: 1.4; letter-spacing: -.02em; }
+.video-grid h3 svg { flex-shrink: 0; margin-top: 3px; }
+.video-grid a:hover h3, .achievements li a:hover { color: var(--wine); }
+.video-more { display: flex; width: fit-content; margin: 32px auto 0; }
+.live-invite {
+  margin-top: 58px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(18px, 3vw, 42px);
+  background: var(--blush);
+  padding: clamp(23px, 3vw, 44px);
+  border-radius: 18px;
+}
+.live-gamepad { color: var(--wine); transform: rotate(-14deg); }
+.live-invite h3, .writing-award h3 { font: 510 clamp(1.7rem, 2.6vw, 2.5rem)/1.1 'Newsreader', Georgia, serif; letter-spacing: -.04em; }
+.live-invite h3 em { color: var(--wine); }
+.live-invite p, .writing-award p { color: var(--text); margin-top: 12px; max-width: 65ch; }
+.live-links { display: grid; gap: 10px; }
+.live-links a { margin: 0; min-height: 46px; padding: 0 18px; font-size: .9375rem; }
+.achievements { border-block: 1px solid var(--hairline); }
+.achievement-spread { display: grid; grid-template-columns: .95fr 1.05fr; align-items: start; gap: 8%; margin: 48px 0; }
+.award-paper { display: block; position: relative; padding: 10px; background: white; box-shadow: 0 5px 25px #4e273518; transform: rotate(-2deg); margin: 10px 7px 30px; }
+.award-paper::before { content: ''; position: absolute; width: 30%; height: 26px; top: -12px; left: 35%; transform: rotate(4deg); background: #dfc99abb; }
+.award-paper img { width: 100%; height: auto; }
+.writing-award .award-date { color: var(--wine); margin-bottom: 12px; font-weight: 620; font-size: .9rem; }
+.writing-award .text-link { margin-top: 17px; }
+.achievements li a { display: grid; grid-template-columns: 46px 1fr auto; align-items: baseline; gap: 12px; padding-block: 19px; }
+.achievements li { border-top: 1px solid var(--hairline); }
+.achievements li a > span:first-child { color: var(--wine); font-size: .875rem; font-variant-numeric: tabular-nums; font-weight: 590; }
+.achievements li svg { align-self: start; margin-top: 3px; }
+.experience-list h3 { font-size: 1.095rem; font-weight: 620; line-height: 1.35; letter-spacing: -.02em; }
+.experience-list p { color: var(--text); margin-top: 4px; font-size: .925rem; line-height: 1.55; }
+.certificates { padding-inline: 24px; border-radius: 12px; background: #eeefdf; }
+.certificates summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; list-style: none; padding-block: 19px; font-weight: 600; }
+.certificates summary::-webkit-details-marker { display: none; }
+.certificates[open] summary svg { transform: rotate(180deg); }
+.certificates a { font-size: .9375rem; }
 .education { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 10%; }
 .education ol { margin: 34px 0 24px; }
 .education li { display: grid; grid-template-columns: 28% 1fr; align-items: baseline; gap: 10px; padding-block: 18px; border-top: 1px solid var(--hairline); }
@@ -154,15 +217,30 @@
 .contact :focus-visible { outline-color: white; }
 .colophon { padding-block: 25px; margin-top: clamp(56px, 6vw, 98px); border-top: 1px solid #ffffff45; font-size: .875rem; }
 
+@media (max-width: 1090px) {
+  .site-nav { gap: 15px; }
+  .section-links { gap: 16px; font-size: .875rem; }
+  .signature { width: 120px; }
+  .intro-actions { gap: 7px; }
+  .intro-actions .primary-link { padding-inline: 17px; margin-right: 1px; }
+  .intro-actions .social-circle { width: 42px; height: 42px; }
+}
 @media (max-width: 950px) {
   .portfolio { --gutter: 5vw; }
   .site-nav { font-size: .875rem; }
+  .site-nav .section-links { gap: 12px; font-size: .8125rem; }
+  .site-nav .connect-link { padding-inline: 12px; gap: 5px; }
+  .site-nav .signature { width: 98px; }
+  .live-invite { grid-template-columns: 1fr auto; }
+  .live-gamepad { display: none; }
+  .achievement-spread { gap: 5%; }
+  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .introduction h1 { font-size: 9.3vw; }
   .work-layout { column-gap: 6%; }
   .education { gap: 6%; }
   .journal li { flex-basis: 32%; }
 }
-@media (max-width: 760px) {
+@media (max-width: 810px) {
   .portfolio { --gutter: max(21px, 6vw); }
   .portfolio [id] { scroll-margin-top: 69px; }
   .site-nav { height: 68px; gap: 12px; }
@@ -184,7 +262,19 @@
   .social-circle { width: 44px; height: 44px; }
   .portrait-art { width: min(86%, 366px); }
   .keepsake { padding: 6px 6px 2px; }
-  .work-section, .education, .journal { padding-block: 64px; }
+  .work-section, .video-section, .achievements, .education, .journal { padding-block: 64px; }
+  .achievement-spread { grid-template-columns: 1fr; gap: 35px; margin: 32px 0 20px; }
+  .achievements li a { gap: 8px; grid-template-columns: 41px 1fr auto; }
+  .achievements li a > span:first-child { font-size: .8125rem; }
+  .certificates { padding-inline: 15px; }
+  .video-filters { margin: 16px 0 20px; gap: 6px; }
+  .video-filters button { font-size: .8125rem; padding-inline: 12px; }
+  .video-grid { gap: 24px 14px; }
+  .video-grid h3 { font-size: .975rem; }
+  .video-platform { left: 7px; top: 7px; padding: 7px 9px; font-size: .75rem; gap: 5px; }
+  .live-invite { margin-top: 38px; grid-template-columns: 1fr; gap: 22px; }
+  .live-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .live-links a { padding-inline: 9px; gap: 6px; font-size: .875rem; }
   .work-layout, .education { grid-template-columns: 1fr; gap: 30px; }
   .project-art { grid-area: auto; width: min(100%, 435px); aspect-ratio: 1.18; justify-self: center; }
   .project-art a { width: 55%; padding: 8px; }
@@ -202,8 +292,16 @@
   .colophon { font-size: .75rem; gap: 6px; }
   .colophon a { gap: 3px; }
 }
+@media (max-width: 450px) {
+  .intro-actions { display: grid; grid-template-columns: repeat(4, 44px); justify-content: center; gap: 14px; }
+  .intro-actions .primary-link { grid-column: 1 / -1; justify-self: center; padding-inline: 22px; margin-right: 0; }
+  .intro-actions .social-circle { width: 44px; height: 44px; }
+  .live-links { grid-template-columns: 1fr; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .journal ul { scroll-behavior: smooth; }
+  .video-cover img { transition: transform .35s ease; }
+  .video-grid a:hover img { transform: scale(1.035); }
   .journal li img, .ceremony, .keepsake, .project-art a { transition: transform .35s ease; }
   .journal a:hover img { transform: scale(1.045); }
   .keepsake:hover, .ceremony:hover, .project-art a:hover { transform: rotate(0) translateY(-4px); }

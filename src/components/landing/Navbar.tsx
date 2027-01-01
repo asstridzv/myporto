@@ -5,6 +5,8 @@ import signature from '@/assets/astrid/signature.webp';
 const links = [
   ['#about', 'About'],
   ['#features', 'My work'],
+  ['#videos', 'Videos'],
+  ['#achievements', 'Achievements'],
   ['#how-it-works', 'Education'],
   ['#journal', 'Journal'],
 ] as const;

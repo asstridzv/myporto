@@ -24,7 +24,7 @@ export function EducationSection() {
           ))}
         </ol>
         <p className="community">
-          I’m also part of <a className="text-link" href="https://www.instagram.com/temanfarmasi/" target="_blank" rel="noopener noreferrer">Teman Farmasi <ArrowUpRight size={16} /></a>
+          In 2026, I became a <a className="text-link" href="https://www.instagram.com/asstridzv/reel/DfWMSC0z4t6/" target="_blank" rel="noopener noreferrer">Teman Farmasi Brand Ambassador <ArrowUpRight size={16} /></a>.
         </p>
       </div>
       <a className="ceremony" href={postUrl(posts.yudisium)} target="_blank" rel="noopener noreferrer">

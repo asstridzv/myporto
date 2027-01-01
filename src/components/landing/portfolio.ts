@@ -1,5 +1,7 @@
 export const instagram = 'https://www.instagram.com/asstridzv/';
 export const linkedin = 'https://www.linkedin.com/in/astridekaningsih/';
+export const tiktok = 'https://www.tiktok.com/@asstridzv';
+export const discord = 'https://discord.gg/NAcHNfB4q';
 
 export const posts = {
   ambassador: 'DWlbVERk4Pi',

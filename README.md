@@ -23,8 +23,10 @@ Open the **Local** URL printed by Vite, normally `http://127.0.0.1:8080/`. Run `
 | --- | --- |
 | Opening headline and introduction | [HeroSection.tsx](src/components/landing/HeroSection.tsx) |
 | Projects and milestones | [WorkSection.tsx](src/components/landing/WorkSection.tsx) |
+| Videos and TikTok LIVE | [VideosSection.tsx](src/components/landing/VideosSection.tsx) and local WebP covers in `src/assets/astrid/` |
+| Awards, experience and participation certificates | [AchievementsSection.tsx](src/components/landing/AchievementsSection.tsx), with links to the original LinkedIn posts |
 | Education timeline | [EducationSection.tsx](src/components/landing/EducationSection.tsx) |
 | Photo journal | [JournalSection.tsx](src/components/landing/JournalSection.tsx) and `src/assets/astrid/` |
-| Instagram posts and social links | [portfolio.ts](src/components/landing/portfolio.ts) |
+| Instagram, LinkedIn, TikTok and Discord invite | [portfolio.ts](src/components/landing/portfolio.ts) |
 | Footer text | [FooterSection.tsx](src/components/landing/FooterSection.tsx) |
 | Browser title and sharing metadata | [__root.tsx](src/routes/__root.tsx) and `public/social-preview.webp` |
